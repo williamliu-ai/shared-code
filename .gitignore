@@ -1,0 +1,25 @@
+# Agent instructions and state (private/local-only; canonical private docs
+# live outside the repo — see the untracked CLAUDE.md)
+CLAUDE.md
+AGENTS.md
+.claude/
+docs/claude-nav/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Large local data / generated results (documents go to gdrive; datasets and
+# blobs stay HERE, gitignored — adjust names per project)
+data/
+results/
+
+# --- Language-specific: Python (replace this section per stack) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
