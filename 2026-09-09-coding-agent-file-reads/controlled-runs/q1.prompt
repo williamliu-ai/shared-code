@@ -1,1 +1,1 @@
-Answer from repository files only. Do not modify any file. In {REPO}/PATH_TO_CLASSIFIER, explain how the classifier identifies a targeted read rather than a whole read. Answer in at most six bullets and cite line numbers.
+Answer from repository files only. Do not modify any file. In {REPO}/<classifier module>, explain how the classifier identifies a targeted read rather than a whole read. Answer in at most six bullets and cite line numbers.

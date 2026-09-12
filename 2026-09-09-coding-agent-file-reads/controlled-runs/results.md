@@ -1,6 +1,6 @@
 # Claude Code and Codex CLI: file-read behaviour on three read-heavy questions
 
-Date: 2026-09-09. Each question was run twice with each tool, sequentially. All twelve runs exited successfully on the first attempt.
+T is the start of the first controlled run. Each question was run twice with each tool, sequentially; all twelve runs exited successfully on the first attempt.
 
 The controlled repository is described only as **the test repository**. The exact source tree, raw transcripts, answers, standard error, and commands are not published. The checked-in aggregates are sufficient to reproduce the tables and check the article's controlled-run claim.
 
@@ -9,7 +9,7 @@ The controlled repository is described only as **the test repository**. The exac
 - Three source-reading questions: identify targeted-read classification, enumerate tests for JavaScript command batches, and explain a read-profile table.
 - Two runs per question per tool, with wall time measured around each harness invocation.
 - The profiler classified native and shell file reads; searches were not counted as reads.
-- Correctness was manually checked against the test repository. Claude Code was complete on all six answers. Codex was complete on the two classification answers, incomplete on both batch-test answers, and partial on both table-definition answers.
+- Correctness was manually checked against the test repository. Claude Code was complete on all six answers. Codex was complete on the two classification answers, incomplete on both batch-test answers, and partial on both table-definition answers. On the batch-test question the ground truth was 12 methods: both Claude Code runs listed 12 of 12; both Codex runs listed the same 6 of 12, after Codex's own output cap truncated its whole-file read to 491 lines in the first run.
 - Token counters are harness counters. Claude Code's published cost is its harness list-price figure; Codex reported no cost.
 
 ## Findings

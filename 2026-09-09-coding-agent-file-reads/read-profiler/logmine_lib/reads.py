@@ -28,12 +28,9 @@ reported class by a measurable amount: shell functions and aliases, `eval`, comm
 `$(...)`, process substitution `<(...)`, `xargs` / `find -exec` fan-out (classified by their first
 verb), a shell wrapper in a later pipeline stage (`cat f | bash -lc "head -5"`), brace expansion,
 globs (an operand is recorded as written), `cd` effects that depend on a variable, a quoted tilde
-(expanded like an unquoted one; 15 of 222,433 shell outputs on the reference machine), `env -C`
-after a valued option or around a wrapper, and — for Codex JavaScript batches — a script whose
-running placeholder already carries some child objects before `wait` returns the rest (59 outputs,
-0.004 % of bytes), an async callback with a block body that prints inside it (484, 0.43 %), and an
-`apply_patch` heredoc run through `tools.exec_command` with its own `workdir` (328, 0.02 %). Each
-was measured on the reference machine's logs before being left as a limitation. A read whose operands cannot be resolved still counts as a read; only its reread and
+(expanded like an unquoted one), `env -C` after a valued option or around a wrapper, and — for
+Codex JavaScript batches — rare yielded-output, async-callback, and patch-heredoc shapes. These
+limitations were too rare in the sampled logs to move the reported aggregates. A read whose operands cannot be resolved still counts as a read; only its reread and
 edit-after-read joins are missed.
 """
 import collections
@@ -100,7 +97,6 @@ JS_WORKDIR = re.compile(r"(?<![\w$])[\"']?workdir[\"']?\s*:\s*(?=[\"'`])")
 JS_EXEC_CALL = re.compile(r"\bexec(?:_command)?\s*\(")
 JS_RESUME = re.compile(r"\bwrite_stdin\s*\(\s*\{[^}]*?\bsession_id\s*:\s*[\"']?(\d+)")
 PATCH_FILE = re.compile(r"^\*\*\* (?:Update|Add) File: (.+?)\s*$", re.M)
-OPAQUE_ID = re.compile(r"^(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|agent-[0-9a-fA-F]{6,})$")
 CODEX_FAILED = re.compile(r"^(?:Process exited with code|Exit code:)\s*(-?\d+)\s*$", re.M)
 CODEX_RUNNING = re.compile(r"^(?:Script running with cell ID|Process running with session ID)\s*(\S+)\s*$", re.M)
 CODEX_RESUME_TOOLS = {"wait", "write_stdin"}   # return the rest of a yielded script (`cell_id`) / process (`session_id`)
@@ -373,7 +369,7 @@ def _sed_scripts(args):
 
 
 def _operands(verb, args):
-    """File operands of a read stage: option values (`-n 5`, `-fn 20`, `-b a`, `--line-range 1:20`) and
+    """File operands of a read stage: option values (`-n 5`, `-fn 20`, `-b a`, `--line-range START:END`) and
     sed's scripts are consumed, options are skipped, `--` ends option parsing; a lone `-` (stdin) is
     dropped here and reported by `_uses_stdin`."""
     out, skip, only_operands = [], False, False
@@ -908,15 +904,15 @@ def _codex_streams(root, exclude_projects):
                     _codex_flush(st, item, st.request)
                 since_event = []
             elif t == "response_item":
-                pt = p.get("type")
-                if pt in ("function_call", "custom_tool_call"):
+                payload_type = p.get("type")
+                if payload_type in ("function_call", "custom_tool_call"):
                     if p.get("name") in CODEX_RESUME_TOOLS:
                         rid = _codex_resume_id(p)
                         pending[p.get("call_id")] = st.cells.get(rid, (p.get("name"), "", cwd))   # the resumed call's own command
                     else:
                         cmd, workdir = _codex_args(p)
                         pending[p.get("call_id")] = (p.get("name"), cmd, workdir or cwd)
-                elif pt in ("function_call_output", "custom_tool_call_output"):
+                elif payload_type in ("function_call_output", "custom_tool_call_output"):
                     name, cmd, workdir = pending.pop(p.get("call_id"), (None, "", cwd))
                     text = _text_of(p.get("output"))
                     m = CODEX_RUNNING.search(text[:400])
@@ -1105,7 +1101,7 @@ def profile(roots, source="claude", thresholds=DEFAULT_THRESHOLDS, exclude_proje
         if not st.subagent and st.uncached:
             share_rows.append((sum(r["bytes"] for r in st.reads) // CHARS_PER_TOKEN) / st.uncached)
         if rows:
-            sid = st.session if isinstance(st.session, str) and OPAQUE_ID.match(st.session) else _pseudonym(key, "sess", st.session)
+            sid = _pseudonym(key, "sess", st.session)
             session_rows.append({
                 "session": sid, "project_id": pid, "subagent": st.subagent,
                 "entrypoint": st.entrypoint if st.entrypoint in ENTRYPOINTS else ("other" if st.entrypoint else None),

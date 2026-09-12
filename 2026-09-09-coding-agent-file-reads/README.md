@@ -17,7 +17,7 @@ python3 -m unittest discover -s tests
 
 ## Reproduce the controlled run
 
-`controlled-runs/` contains the prompts, runner, parsers, aggregate results, and tables. Set `TARGET_REPO` to a repository containing analogous files, set `CLAUDE_BIN` and `CODEX_BIN` if needed, then run `./run_all.sh`. The scripts write a local `runs/` directory; it is deliberately not versioned because it contains transcripts and answers. `rows.json` is a reduced aggregate: only fields used in `tables.md` are retained, with no paths or transcript text.
+`controlled-runs/` contains the prompts, runner, parsers, aggregate results, and tables. Set `TARGET_REPO` to a repository containing analogous files, replace each angle-bracketed prompt placeholder with the relative path to the described file, set `CLAUDE_BIN` and `CODEX_BIN` if needed, then run `./run_all.sh`. The scripts write a local `runs/` directory; it is deliberately not versioned because it contains transcripts and answers. `rows.json` is a reduced aggregate: only fields used in `tables.md` are retained, with no paths or transcript text.
 
 ## Definitions and caveats
 

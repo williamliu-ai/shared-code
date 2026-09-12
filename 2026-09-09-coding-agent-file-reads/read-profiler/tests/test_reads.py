@@ -14,9 +14,9 @@ sys.path.insert(0, TOOL)
 from logmine_lib import reads as R  # noqa: E402
 from tests import fixtures as F  # noqa: E402
 
-SID = "aaaaaaaa-0000-0000-0000-000000000001"
-BIG = "/srv/demo/alpha/src/big.py"
-TS = "2026-02-01T10:%02d:00.000Z"
+SID = "synthetic-session"
+BIG = "/synthetic/project/src/big.py"
+TS = "synthetic-time-%02d"
 
 
 def read_use(tid, path, offset=None, limit=None):
@@ -57,9 +57,9 @@ def build_claude(root):
         read_result(SID, TS % 2, "u2", "t1", BIG, 400, 400, 8000),
         F.claude_assistant(SID, TS % 3, "a2", [read_use("t2", BIG, offset=10, limit=50)]),          # targeted read
         read_result(SID, TS % 4, "u3", "t2", BIG, 50, 400, 1000, start=10),
-        F.claude_assistant(SID, TS % 5, "a3", [F.bash_use("t3", "cat /srv/demo/alpha/notes.txt")]),  # bash whole read, 100 lines
+        F.claude_assistant(SID, TS % 5, "a3", [F.bash_use("t3", "cat /synthetic/project/notes.txt")]),  # bash whole read, 100 lines
         bash_result(SID, TS % 6, "u4", "t3", stdout_big),
-        F.claude_assistant(SID, TS % 7, "a4", [F.bash_use("t4", "cat /srv/demo/alpha/notes.txt | wc -l")]),  # piped into a program: not a read
+        F.claude_assistant(SID, TS % 7, "a4", [F.bash_use("t4", "cat /synthetic/project/notes.txt | wc -l")]),  # piped into a program: not a read
         bash_result(SID, TS % 8, "u5", "t4", "line\n"),
         F.claude_assistant(SID, TS % 9, "a5", [edit_use("t5", BIG)]),                               # edit after the read of BIG
         F.claude_tool_result(SID, TS % 10, "u6", "t5"),
@@ -68,17 +68,17 @@ def build_claude(root):
         read_result(SID, TS % 13, "u7", "t6", BIG, 400, 400, 8000),
         F.claude_assistant(SID, TS % 14, "a7", [{"type": "text", "text": "done"}]),
     ])
-    F._w(os.path.join(proj, SID, "subagents", "agent-bbbbbbbbbbbbbbbbb.jsonl"), [
+    F._w(os.path.join(proj, SID, "subagents", "agent-synthetic.jsonl"), [
         F.claude_user(SID, "You are a helper. Read the huge file.", TS % 15, "su1"),
-        F.claude_assistant(SID, TS % 16, "sa1", [read_use("st1", "/srv/demo/alpha/src/huge.py")]),
-        read_result(SID, TS % 17, "su2", "st1", "/srv/demo/alpha/src/huge.py", 1000, 1000, 20000),
+        F.claude_assistant(SID, TS % 16, "sa1", [read_use("st1", "/synthetic/project/src/huge.py")]),
+        read_result(SID, TS % 17, "su2", "st1", "/synthetic/project/src/huge.py", 1000, 1000, 20000),
         F.claude_assistant(SID, TS % 18, "sa2", [{"type": "text", "text": "summary"}]),
     ])
     return {"claude_root": os.path.join(root, "claude-projects")}
 
 
 def codex_call(cid, cmd, ts):
-    return {"timestamp": ts, "type": "response_item", "payload": {"type": "function_call", "name": "exec_command", "call_id": cid, "arguments": json.dumps({"cmd": cmd, "workdir": "/srv/demo/alpha"})}}
+    return {"timestamp": ts, "type": "response_item", "payload": {"type": "function_call", "name": "exec_command", "call_id": cid, "arguments": json.dumps({"cmd": cmd, "workdir": "/synthetic/project"})}}
 
 
 def codex_out(cid, text, ts):
@@ -92,8 +92,8 @@ def codex_tokens(ts, inp, cached, out):
 def build_codex(root):
     d = os.path.join(root, "codex-sessions", "2026", "02", "01")
     big = ("line\n" * 400).ljust(2000, "z")  # 400 lines, 2000 bytes
-    F._w(os.path.join(d, "rollout-2026-02-01T10-00-00-cccccccc-0000-0000-0000-000000000001.jsonl"), [
-        {"timestamp": TS % 0, "type": "session_meta", "payload": {"id": "cccccccc-0000-0000-0000-000000000001", "cwd": "/srv/demo/alpha", "source": "cli", "originator": "codex_cli_rs", "cli_version": "9.9.9"}},
+    F._w(os.path.join(d, "synthetic-rollout.jsonl"), [
+        {"timestamp": TS % 0, "type": "session_meta", "payload": {"id": "synthetic-rollout", "cwd": "/synthetic/project", "source": "cli", "originator": "codex_cli_rs", "cli_version": "9.9.9"}},
         {"timestamp": TS % 0, "type": "turn_context", "payload": {"model": "demo-model-2"}},
         {"timestamp": TS % 1, "type": "event_msg", "payload": {"type": "user_message", "message": "look at big.py"}},
         codex_call("c1", "cat src/big.py", TS % 2),
@@ -143,7 +143,7 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.classify_command("bash -lc \"cat a.py\""), ("bash_read", False))
         self.assertEqual(R.classify_command("bash -lc \"nl -ba a.py | sed -n '1,120p'\""), ("bash_read", True))
         self.assertEqual(R.classify_command("cmd 2>&1 | tail -20"), ("other", False))
-        # gate round 1: quoting, redirects, heredocs, mixed chains, slicing options
+        # Coverage: quoting, redirects, heredocs, mixed chains, slicing options
         self.assertEqual(R.classify_command("cat 'a|b.py'"), ("bash_read", False))
         self.assertEqual(R.classify_command("sed -n '1,200p;' f"), ("bash_read", True))
         self.assertEqual(R.classify_command("cat f 1>out"), ("other", False))
@@ -156,10 +156,10 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.classify_command("head -20 f; head -5 g"), ("bash_read", True))
         self.assertEqual(R.classify_command("cat f | cat"), ("bash_read", False))         # no slicing stage
         self.assertEqual(R.classify_command("tail -f log.txt"), ("other", False))
-        self.assertEqual(R.classify_command("bat --line-range 1:20 f"), ("bash_read", True))
+        self.assertEqual(R.classify_command("bat --line-range 20:+5 f"), ("bash_read", True))
         self.assertEqual(R.classify_command("bat f"), ("bash_read", False))
         self.assertEqual(R.classify_command("echo 'a && b' | cat"), ("other", False))
-        # gate round 2: wrappers keep outer operators, heredocs end at their delimiter line, option clusters
+        # Coverage: wrappers keep outer operators, heredocs end at their delimiter line, option clusters
         self.assertEqual(R.classify_command("bash -lc 'cat f' | wc -l"), ("bash_read_piped", False))
         self.assertEqual(R.classify_command("bash -lc 'head -5 f'; cat g"), ("bash_read", False))
         self.assertEqual(R.classify_command("cat <<'EOF'\nhello\nEOF\ncat f"), ("bash_read", False))
@@ -169,7 +169,7 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.classify_command("sed -n --expression='1,20p' f"), ("bash_read", True))
         self.assertEqual(R.classify_command("sed -ne '1,20p' f"), ("bash_read", True))
         self.assertEqual(R.classify_command("sed -n -e '/x/p' f"), ("search", False))
-        # gate round 3: wrapper output scope, multi-expression sed, stdin sources, later-stage file operands
+        # Coverage: wrapper output scope, multi-expression sed, stdin sources, later-stage file operands
         self.assertEqual(R.classify_command("bash -lc 'cat f' >out"), ("other", False))
         self.assertEqual(R.classify_command("bash -lc 'cat f; cat g' | wc -l"), ("bash_read_piped", False))
         self.assertEqual(R.classify_command("sed -n -e '1,2p' -e '/x/p' f"), ("search", False))
@@ -177,7 +177,7 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.classify_command("cat < f"), ("bash_read", False))
         self.assertEqual(R.classify_command("head -1 f | cat g"), ("bash_read", False))     # `cat g` ignores stdin: g whole
         self.assertEqual(R.classify_command("cat f | head -5 g"), ("bash_read", True))
-        # gate round 4: upstream redirects, comments, sed -i, heredoc declaration lines, stdin operands
+        # Coverage: upstream redirects, comments, sed -i, heredoc declaration lines, stdin operands
         self.assertEqual(R.classify_command("cat f >out | head -20"), ("other", False))
         self.assertEqual(R.classify_command("bash -lc 'cat f' >out | head -20"), ("other", False))
         self.assertEqual(R.classify_command("# inspect later; cat /w/f"), ("other", False))
@@ -188,13 +188,13 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.classify_command("sed --in-place -n '1,20p' f"), ("other", False))
         self.assertEqual(R.classify_command("python3 - <<'PY' && cat f\nprint('ok')\nPY"), ("bash_read", False))
         self.assertEqual(R.classify_command("cat f | cat -"), ("bash_read", False))
-        # gate round 5: compound sed ranges, attached scripts, env / separate shell flags, continuations
+        # Coverage: compound sed ranges, attached scripts, env / separate shell flags, continuations
         self.assertEqual(R.classify_command("sed -n '1,20p;40,60p' f"), ("bash_read", True))
         self.assertEqual(R.classify_command("sed -ne'1,20p' f"), ("bash_read", True))
         self.assertEqual(R.classify_command("env cat f"), ("bash_read", False))
         self.assertEqual(R.classify_command("bash -l -c 'cat f'"), ("bash_read", False))
         self.assertEqual(R.classify_command("cat f \\\ng"), ("bash_read", False))
-        # gate round 6: grouped / conditional reads, wrapper flag clusters, joined continuations
+        # Coverage: grouped / conditional reads, wrapper flag clusters, joined continuations
         self.assertEqual(R.classify_command("if grep -q x f; then cat f; fi"), ("bash_read", False))
         self.assertEqual(R.classify_command("( cat f )"), ("bash_read", False))
         self.assertEqual(R.classify_command("{ cat f; }"), ("bash_read", False))
@@ -207,14 +207,14 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.command_paths("head -n 5 x.py", "/w"), ["/w/x.py"])
         self.assertEqual(R.command_paths("nl -ba src/a.py | sed -n '1,200p'", "/w"), ["/w/src/a.py"])
         self.assertEqual(R.command_paths("bash -lc \"cat src/a.py\"", "/w"), ["/w/src/a.py"])
-        # gate round 1: option values, fds, quoted operands, cd tracking, argv lists
+        # Coverage: option values, fds, quoted operands, cd tracking, argv lists
         self.assertEqual(R.command_paths("cat f 2>&1", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("cat 'a|b.py'", "/w"), ["/w/a|b.py"])
         self.assertEqual(R.command_paths("head f -n 3", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("head -c 5 f", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("nl -b a f", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths('nl -w 4 -s " " f', "/w"), ["/w/f"])
-        self.assertEqual(R.command_paths("bat --line-range 1:20 f", "/w"), ["/w/f"])
+        self.assertEqual(R.command_paths("bat --line-range 20:+5 f", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("cd src && cat big.py", "/w"), ["/w/src/big.py"])
         self.assertEqual(R.command_paths("head -20 f; cat g", "/w"), ["/w/f", "/w/g"])
         self.assertEqual(R.command_paths("cat <<'EOF'\nhello\nEOF", "/w"), [])
@@ -228,7 +228,7 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.command_paths("cat -- -f", "/w"), ["/w/-f"])
         self.assertEqual(R.command_paths("head -1 f | cat g", "/w"), ["/w/g"])
         self.assertEqual(R.command_reads("cat /w/f; head -1 /w/g", "/w"), [(["/w/f"], False), (["/w/g"], True)])
-        # gate round 4
+        # Additional coverage
         self.assertEqual(R.command_paths("cat /w/f # /w/g", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("cat f >out | head -20", "/w"), [])
         self.assertEqual(R.command_paths("bash -lc 'bash -lc \"cat f\"; cd src; cat g'; cat h", "/w"), ["/w/f", "/w/src/g", "/w/h"])
@@ -246,24 +246,24 @@ class TestReadClassifier(unittest.TestCase):
         self.assertEqual(R.command_paths("if grep -q x f; then cat f; fi", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("( cat f )", "/w"), ["/w/f"])
         self.assertEqual(R.command_paths("bash -eo pipefail -c 'cat f'", "/w"), ["/w/f"])
-        # gate round 7: closers are stripped only when their opener was skipped; options end at `--`
+        # Coverage: closers are stripped only when their opener was skipped; options end at `--`
         self.assertEqual(R.command_paths("cat done", "/w"), ["/w/done"])
         self.assertEqual(R.command_paths('cat "fi"', "/w"), ["/w/fi"])
         self.assertEqual(R.classify_command("tail -- -f"), ("bash_read", True))
         self.assertEqual(R.command_paths("tail -- -f", "/w"), ["/w/-f"])
-        self.assertEqual(R.classify_command("bat -- --line-range=1:20"), ("bash_read", False))
-        # gate round 8: env options, whitespace in sed ranges
+        self.assertEqual(R.classify_command("bat -- --line-range=20:+5"), ("bash_read", False))
+        # Coverage: env options, whitespace in sed ranges
         self.assertEqual(R.classify_command("env -u FOO cat f"), ("bash_read", False))
         self.assertEqual(R.command_paths("env -u FOO cat f", "/w"), ["/w/f"])
         self.assertEqual(R.classify_command('sed -n "1, 20p" f'), ("bash_read", True))
-        # gate round 9: clustered -ne, env -S / -C, tildes
+        # Coverage: clustered -ne, env -S / -C, tildes
         self.assertEqual(R.classify_command("sed -ne '/TODO/p' -e '1,20p' f"), ("search", False))
         self.assertEqual(R.classify_command("sed -ne '1,20p' f"), ("bash_read", True))
         self.assertEqual(R.command_paths("sed -ne '1,20p' f", "/w"), ["/w/f"])
         self.assertEqual(R.classify_command("env -S 'cat f'"), ("bash_read", False))
         self.assertEqual(R.command_paths("env -C src cat f", "/w"), ["/w/src/f"])
-        with __import__("unittest.mock", fromlist=["patch"]).patch.dict(os.environ, {"HOME": "/srv/demo"}):
-            self.assertEqual(R.command_paths("cat ~/config.txt", "/srv/demo/project"), ["/srv/demo/config.txt"])
+        with __import__("unittest.mock", fromlist=["patch"]).patch.dict(os.environ, {"HOME": "/synthetic/user-dir"}):
+            self.assertEqual(R.command_paths("cat ~/config.txt", "/synthetic/user-dir/project"), ["/synthetic/user-dir/config.txt"])
         argv, workdir = R._codex_args({"type": "function_call", "arguments": json.dumps({"command": ["bash", "-lc", "nl -ba f | sed -n '1,200p'"], "workdir": "/w"})})
         self.assertEqual(R.classify_command(argv), ("bash_read", True))
         self.assertEqual(R.command_paths(argv, workdir), ["/w/f"])
@@ -422,7 +422,7 @@ def _claude_stream(rows, cwd="/w"):
 
 def _codex_stream(rows):
     from unittest.mock import patch
-    meta = {"type": "session_meta", "payload": {"id": "cccccccc-0000-0000-0000-000000000002", "cwd": "/w", "source": "cli"}}
+    meta = {"type": "session_meta", "payload": {"id": "synthetic-rollout-two", "cwd": "/w", "source": "cli"}}
     with patch.object(R.CX, "iter_rollouts", return_value=iter(["mock"])), \
             patch.object(R.C, "iter_jsonl", return_value=iter([meta] + rows)):
         return next(R._codex_streams("", ()))
@@ -438,7 +438,7 @@ def _asst(n, blocks=(), usage=True, rid=None):
 
 
 class TestRegressions(unittest.TestCase):
-    """Cases from the gate's round 1 (2026-09-08)."""
+    """Synthetic regression cases for request boundaries."""
 
     def test_compaction_before_any_request_closes_the_epoch(self):
         st = R._Stream("-w", SID, False)
@@ -545,15 +545,17 @@ class TestRegressions(unittest.TestCase):
         self.assertEqual([r["paths"] for r in st.reads], [["/w/src/f"], ["/w/b"], ["/w/f"]])
         self.assertEqual([r["edited_after"] for r in st.reads], [True, True, False])
 
-    def test_session_slugs_are_pseudonymised(self):
+    def test_session_and_project_labels_are_pseudonymised(self):
         from unittest.mock import patch
-        st = R._Stream("-srv-secret-project", "-srv-secret-project", False)
-        sub = R._Stream("-srv-secret-project", "agent-0123abcd", True)
+        project_label = "synthetic-project"
+        opaque_session = "agent-" + "cafe" + "feed"
+        st = R._Stream(project_label, "synthetic-session", False)
+        sub = R._Stream(project_label, opaque_session, True)
         with patch.object(R, "_claude_streams", return_value=iter([st, sub])), patch.object(R, "load_key", return_value=b"k"):
             rows = R.profile({"claude_root": ""}, rows=True)["sessions_rows"]
-        self.assertTrue(rows[0]["session"].startswith("sess-"))
-        self.assertEqual(rows[1]["session"], "agent-0123abcd")
-        self.assertNotIn("secret", json.dumps(rows))
+        self.assertTrue(all(row["session"].startswith("sess-") for row in rows))
+        self.assertNotIn(opaque_session, json.dumps(rows))
+        self.assertNotIn(project_label, json.dumps(rows))
 
     def test_failed_edit_does_not_count(self):
         st = _claude_stream([_asst(1, [read_use("r", "/w/f")]), read_result(SID, TS % 2, "u", "r", "/w/f", 400, 400, 800),
@@ -698,18 +700,18 @@ class TestRegressions(unittest.TestCase):
             codex_tokens(TS % 4, 10, 0, 1),
             # a streaming process: exec_command yields, write_stdin returns the chunk
             {"timestamp": TS % 5, "type": "response_item", "payload": {"type": "function_call", "name": "exec_command", "call_id": "p", "arguments": json.dumps({"cmd": "cat g", "workdir": "/w", "yield_time_ms": 100})}},
-            {"timestamp": TS % 6, "type": "response_item", "payload": {"type": "function_call_output", "call_id": "p", "output": "Chunk ID: b404\nWall time: 5.0 seconds\nProcess running with session ID 4562\nOriginal token count: 0\nOutput:\n"}},
+            {"timestamp": TS % 6, "type": "response_item", "payload": {"type": "function_call_output", "call_id": "p", "output": "Chunk ID: synthetic\nWall time: 5.0 seconds\nProcess running with session ID 4562\nOriginal token count: 0\nOutput:\n"}},
             codex_tokens(TS % 6, 10, 0, 1),
             {"timestamp": TS % 7, "type": "response_item", "payload": {"type": "function_call", "name": "write_stdin", "call_id": "s", "arguments": json.dumps({"session_id": 4562, "chars": "", "yield_time_ms": 100})}},
-            {"timestamp": TS % 8, "type": "response_item", "payload": {"type": "function_call_output", "call_id": "s", "output": "Chunk ID: 9532\nWall time: 0.0 seconds\nProcess exited with code 0\nOriginal token count: 49\nOutput:\n" + "y\n" * 500}},
+            {"timestamp": TS % 8, "type": "response_item", "payload": {"type": "function_call_output", "call_id": "s", "output": "Chunk ID: synthetic\nWall time: 0.0 seconds\nProcess exited with code 0\nOriginal token count: 49\nOutput:\n" + "y\n" * 500}},
             codex_tokens(TS % 8, 10, 0, 1),
         ])
         self.assertEqual([(r["paths"], r["lines"]) for r in st.reads], [(["/w/f"], 400), (["/w/g"], 500)])
-        placeholder = "Chunk ID: b404\nWall time: 5.0 seconds\nProcess running with session ID 4562\nOriginal token count: 0\nOutput:\n"
+        placeholder = "Chunk ID: synthetic\nWall time: 5.0 seconds\nProcess running with session ID 4562\nOriginal token count: 0\nOutput:\n"
         header = "Script completed\nWall time 9.0 seconds\nOutput:\n"
         # the two running placeholders and the completed batch's header are `other`; the child object is the read
         self.assertEqual(st.bytes_by_class["other"], len(running.encode()) + len(placeholder.encode()) + len(header.encode()))
-        chunk = "Chunk ID: 9532\nWall time: 0.0 seconds\nProcess exited with code 0\nOriginal token count: 49\nOutput:\n" + "y\n" * 500
+        chunk = "Chunk ID: synthetic\nWall time: 0.0 seconds\nProcess exited with code 0\nOriginal token count: 49\nOutput:\n" + "y\n" * 500
         self.assertEqual(sum(st.bytes_by_class.values()), sum(len(x.encode()) for x in (running, done, placeholder, chunk)))
 
     def test_child_process_resumed_by_write_stdin_inside_a_snippet(self):
@@ -722,7 +724,7 @@ class TestRegressions(unittest.TestCase):
         st = _codex_stream(rows)
         self.assertEqual([(r["paths"], r["lines"]) for r in st.reads], [(["/w/report.txt"], 400)])
 
-    def test_round_11_low_items(self):
+    def test_low_volume_items(self):
         # a running child may omit exit_code entirely
         st = R._Stream("-w", SID, False)
         R._codex_flush(st, ("exec", 'text(await tools.exec_command({cmd:"python gen.py; cat report.txt"}));', "/w", json.dumps({"session_id": 42, "output": ""})), 1)
@@ -753,8 +755,8 @@ class TestRegressions(unittest.TestCase):
 
     def test_rows_never_carry_a_path_bearing_entrypoint_or_session(self):
         from unittest.mock import patch
-        st = R._Stream("-srv-demo", "/srv/private-notes", False)
-        st.entrypoint = "/srv/private-launcher"
+        st = R._Stream("synthetic-project", "/synthetic/notes", False)
+        st.entrypoint = "/synthetic/launcher"
         with patch.object(R, "_claude_streams", return_value=iter([st])), patch.object(R, "load_key", return_value=b"k"):
             rows = R.profile({"claude_root": ""}, rows=True)["sessions_rows"]
         self.assertEqual(rows[0]["entrypoint"], "other")

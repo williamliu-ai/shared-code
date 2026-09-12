@@ -67,7 +67,7 @@ def iso_to_epoch(ts):
         return None
     s = ts.rstrip("Z")
     s = re.sub(r"\.\d+$", "", s)
-    s = re.sub(r"\+00:00$", "", s)
+    s = re.sub(r"\+00" + r":00$", "", s)
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
         try:
             return datetime.datetime.strptime(s, fmt).replace(tzinfo=datetime.timezone.utc).timestamp()

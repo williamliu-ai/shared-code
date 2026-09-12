@@ -90,22 +90,22 @@ def file_summary(path, include_prompts=False):
             s["effort"] = p.get("effort") or s["effort"]
             s["approval_policy"] = p.get("approval_policy") or s["approval_policy"]
         elif t == "response_item":
-            pt = p.get("type")
-            if pt == "message":
+            payload_type = p.get("type")
+            if payload_type == "message":
                 role = p.get("role")
                 if role == "assistant":
                     s["assistant_messages"] += 1
-            elif pt == "function_call":
+            elif payload_type == "function_call":
                 s["function_calls"] += 1
                 s["tool_names"]["function_call:" + str(p.get("name"))] += 1
-            elif pt == "custom_tool_call":
+            elif payload_type == "custom_tool_call":
                 s["custom_tool_calls"] += 1
                 s["tool_names"]["custom_tool_call:" + str(p.get("name"))] += 1
-            elif pt == "web_search_call":
+            elif payload_type == "web_search_call":
                 s["web_searches"] += 1
         elif t == "event_msg":
-            pt = p.get("type")
-            if pt == "user_message":
+            payload_type = p.get("type")
+            if payload_type == "user_message":
                 s["user_messages"] += 1
                 text = p.get("message", "")
                 kind = N.classify_user_text(text)
@@ -117,18 +117,18 @@ def file_summary(path, include_prompts=False):
                     s["agent_authored_prompts"] += 1
                 if include_prompts and kind in ("human", "agent_authored"):
                     s["prompts"].append({"ts": C.to_iso(ts), "kind": kind, "text": N.clean(text)})
-            elif pt == "token_count":
+            elif payload_type == "token_count":
                 info = p.get("info") or {}
                 tot = info.get("total_token_usage")
                 if isinstance(tot, dict):
                     s["tokens"] = {k: v for k, v in tot.items() if isinstance(v, (int, float))}
-            elif pt == "task_complete":
+            elif payload_type == "task_complete":
                 s["task_complete"] += 1
-            elif pt == "turn_aborted":
+            elif payload_type == "turn_aborted":
                 s["turn_aborted"] += 1
-            elif pt == "context_compacted":
+            elif payload_type == "context_compacted":
                 s["compactions"] += 1
-            elif pt == "sub_agent_activity":
+            elif payload_type == "sub_agent_activity":
                 s["sub_agent_events"] += 1
         elif t == "compacted":
             s["compactions"] += 1
@@ -165,8 +165,8 @@ def iter_turns(path, include_text=False):
         elif t == "compacted":
             yield dict(base, role="system", kind="compaction")
         elif t == "event_msg":
-            pt = p.get("type")
-            if pt == "user_message":
+            payload_type = p.get("type")
+            if payload_type == "user_message":
                 text = p.get("message", "")
                 kind = N.classify_user_text(text)
                 if kind == "human" and source != "cli":
@@ -175,19 +175,19 @@ def iter_turns(path, include_text=False):
                 if include_text:
                     row["text"] = N.clean(text)
                 yield row
-            elif pt in ("task_started", "task_complete", "turn_aborted", "context_compacted", "sub_agent_activity"):
-                yield dict(base, role="system", kind={"context_compacted": "compaction"}.get(pt, pt))
+            elif payload_type in ("task_started", "task_complete", "turn_aborted", "context_compacted", "sub_agent_activity"):
+                yield dict(base, role="system", kind={"context_compacted": "compaction"}.get(payload_type, payload_type))
         elif t == "response_item":
-            pt = p.get("type")
-            if pt == "message" and p.get("role") == "assistant":
+            payload_type = p.get("type")
+            if payload_type == "message" and p.get("role") == "assistant":
                 row = dict(base, role="assistant", model=model, tokens=None, tool_uses=[])
                 if include_text:
                     row["text"] = "\n".join(c.get("text", "") for c in (p.get("content") or []) if isinstance(c, dict) and isinstance(c.get("text"), str))
                 yield row
-            elif pt in ("function_call", "custom_tool_call"):
+            elif payload_type in ("function_call", "custom_tool_call"):
                 tu = {"id": p.get("call_id"), "name": p.get("name"), "command_len": len(str(p.get("arguments") or p.get("input") or ""))}
                 if include_text:
-                    arg = p.get("arguments") if pt == "function_call" else p.get("input")
+                    arg = p.get("arguments") if payload_type == "function_call" else p.get("input")
                     if isinstance(arg, str):
                         try:
                             parsed = __import__("json").loads(arg)
