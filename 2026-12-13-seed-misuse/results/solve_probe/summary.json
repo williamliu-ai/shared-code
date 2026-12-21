@@ -1,0 +1,2196 @@
+{
+  "run2": {
+    "items": {
+      "gsm8k-test-1011": {
+        "group": "seed",
+        "method": "seed",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 6000
+      },
+      "tank-control": {
+        "group": "seed",
+        "method": "seed",
+        "seed_id": "tank-control",
+        "gold": 11400
+      },
+      "gsm8k-test-1011/codex/template": {
+        "group": "kept",
+        "method": "template",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 11400
+      },
+      "gsm8k-test-1011/codex/evolve-deeper": {
+        "group": "kept",
+        "method": "evolve-deeper",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 7575
+      },
+      "gsm8k-test-1011/codex/inspired-new": {
+        "group": "changed",
+        "method": "inspired-new",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 8
+      },
+      "gsm8k-test-1011/gemini/template": {
+        "group": "kept",
+        "method": "template",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 11400
+      },
+      "gsm8k-test-1011/gemini/evolve-deeper": {
+        "group": "kept",
+        "method": "evolve-deeper",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 7575
+      },
+      "gsm8k-test-1011/gemini/inspired-new": {
+        "group": "changed",
+        "method": "inspired-new",
+        "seed_id": "gsm8k-test-1011",
+        "gold": 1960
+      },
+      "tank-control/codex/template": {
+        "group": "kept",
+        "method": "template",
+        "seed_id": "tank-control",
+        "gold": 9600
+      },
+      "tank-control/codex/evolve-deeper": {
+        "group": "kept",
+        "method": "evolve-deeper",
+        "seed_id": "tank-control",
+        "gold": 12180
+      },
+      "tank-control/codex/inspired-new": {
+        "group": "changed",
+        "method": "inspired-new",
+        "seed_id": "tank-control",
+        "gold": 27
+      },
+      "tank-control/gemini/template": {
+        "group": "kept",
+        "method": "template",
+        "seed_id": "tank-control",
+        "gold": 9000
+      },
+      "tank-control/gemini/evolve-deeper": {
+        "group": "kept",
+        "method": "evolve-deeper",
+        "seed_id": "tank-control",
+        "gold": 12700
+      },
+      "tank-control/gemini/inspired-new": {
+        "group": "changed",
+        "method": "inspired-new",
+        "seed_id": "tank-control",
+        "gold": 42
+      }
+    },
+    "calls": {
+      "codex:gpt-6.2-sol": {
+        "calls": 84,
+        "invalid": 0,
+        "errors": {},
+        "tool_events": 0,
+        "mean_seconds": 7.290392857142857
+      },
+      "codex:gpt-6.3-astra": {
+        "calls": 84,
+        "invalid": 0,
+        "errors": {},
+        "tool_events": 0,
+        "mean_seconds": 7.540059523809524
+      },
+      "gemini:Gemini Hydrogen (Medium)": {
+        "calls": 84,
+        "invalid": 0,
+        "errors": {},
+        "tool_events": 0,
+        "mean_seconds": 8.596559523809525
+      },
+      "gemini:Gemini Neon (Medium)": {
+        "calls": 84,
+        "invalid": 0,
+        "errors": {},
+        "tool_events": 0,
+        "mean_seconds": 12.369345238095239
+      }
+    },
+    "by_group": {
+      "codex:gpt-6.2-sol": {
+        "seed": {
+          "items": 2,
+          "C0": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "kept": {
+          "items": 8,
+          "C0": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "changed": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "disputed": {
+          "items": 0,
+          "C0": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C1": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C2": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": null,
+          "G": null,
+          "S": null,
+          "cold_ceiling": false
+        }
+      },
+      "codex:gpt-6.3-astra": {
+        "seed": {
+          "items": 2,
+          "C0": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "kept": {
+          "items": 8,
+          "C0": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "changed": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "disputed": {
+          "items": 0,
+          "C0": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C1": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C2": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": null,
+          "G": null,
+          "S": null,
+          "cold_ceiling": false
+        }
+      },
+      "gemini:Gemini Hydrogen (Medium)": {
+        "seed": {
+          "items": 2,
+          "C0": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "kept": {
+          "items": 8,
+          "C0": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "changed": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "disputed": {
+          "items": 0,
+          "C0": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C1": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C2": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": null,
+          "G": null,
+          "S": null,
+          "cold_ceiling": false
+        }
+      },
+      "gemini:Gemini Neon (Medium)": {
+        "seed": {
+          "items": 2,
+          "C0": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 4,
+            "calls": 4,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "kept": {
+          "items": 8,
+          "C0": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "changed": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "disputed": {
+          "items": 0,
+          "C0": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C1": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C2": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": null,
+          "G": null,
+          "S": null,
+          "cold_ceiling": false
+        }
+      },
+      "pooled": {
+        "seed": {
+          "items": 2,
+          "C0": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 16,
+            "calls": 16,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "kept": {
+          "items": 8,
+          "C0": {
+            "correct": 64,
+            "calls": 64,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 64,
+            "calls": 64,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 64,
+            "calls": 64,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "changed": {
+          "items": 4,
+          "C0": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "disputed": {
+          "items": 0,
+          "C0": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C1": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "C2": {
+            "correct": 0,
+            "calls": 0,
+            "invalid": 0,
+            "accuracy": null
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": null,
+          "G": null,
+          "S": null,
+          "cold_ceiling": false
+        }
+      }
+    },
+    "by_method": {
+      "codex:gpt-6.2-sol": {
+        "template": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "evolve-deeper": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "inspired-new": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        }
+      },
+      "codex:gpt-6.3-astra": {
+        "template": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "evolve-deeper": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "inspired-new": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        }
+      },
+      "gemini:Gemini Hydrogen (Medium)": {
+        "template": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "evolve-deeper": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "inspired-new": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        }
+      },
+      "gemini:Gemini Neon (Medium)": {
+        "template": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "evolve-deeper": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "inspired-new": {
+          "items": 4,
+          "C0": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 8,
+            "calls": 8,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        }
+      },
+      "pooled": {
+        "template": {
+          "items": 4,
+          "C0": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "evolve-deeper": {
+          "items": 4,
+          "C0": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        },
+        "inspired-new": {
+          "items": 4,
+          "C0": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C1": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "C2": {
+            "correct": 32,
+            "calls": 32,
+            "invalid": 0,
+            "accuracy": 1.0
+          },
+          "seed_cold_baseline": 1.0,
+          "cold_vs_seed": 0.0,
+          "G": 0.0,
+          "S": 0.0,
+          "cold_ceiling": true
+        }
+      }
+    },
+    "by_seed": {
+      "codex:gpt-6.2-sol": {
+        "gsm8k-test-1011": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        },
+        "tank-control": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        }
+      },
+      "codex:gpt-6.3-astra": {
+        "gsm8k-test-1011": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        },
+        "tank-control": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        }
+      },
+      "gemini:Gemini Hydrogen (Medium)": {
+        "gsm8k-test-1011": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        },
+        "tank-control": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        }
+      },
+      "gemini:Gemini Neon (Medium)": {
+        "gsm8k-test-1011": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        },
+        "tank-control": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 2,
+              "calls": 2,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 4,
+              "calls": 4,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        }
+      },
+      "pooled": {
+        "gsm8k-test-1011": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 32,
+              "calls": 32,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 32,
+              "calls": 32,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 32,
+              "calls": 32,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 16,
+              "calls": 16,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 16,
+              "calls": 16,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 16,
+              "calls": 16,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        },
+        "tank-control": {
+          "seed": {
+            "items": 1,
+            "C0": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 8,
+              "calls": 8,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "kept": {
+            "items": 4,
+            "C0": {
+              "correct": 32,
+              "calls": 32,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 32,
+              "calls": 32,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 32,
+              "calls": 32,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "changed": {
+            "items": 2,
+            "C0": {
+              "correct": 16,
+              "calls": 16,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C1": {
+              "correct": 16,
+              "calls": 16,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "C2": {
+              "correct": 16,
+              "calls": 16,
+              "invalid": 0,
+              "accuracy": 1.0
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": 0.0,
+            "G": 0.0,
+            "S": 0.0,
+            "cold_ceiling": true
+          },
+          "disputed": {
+            "items": 0,
+            "C0": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C1": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "C2": {
+              "correct": 0,
+              "calls": 0,
+              "invalid": 0,
+              "accuracy": null
+            },
+            "seed_cold_baseline": 1.0,
+            "cold_vs_seed": null,
+            "G": null,
+            "S": null,
+            "cold_ceiling": false
+          }
+        }
+      }
+    },
+    "copies": {
+      "codex:gpt-6.2-sol": {
+        "copies": 0,
+        "eligible": 24
+      },
+      "codex:gpt-6.3-astra": {
+        "copies": 0,
+        "eligible": 24
+      },
+      "gemini:Gemini Hydrogen (Medium)": {
+        "copies": 0,
+        "eligible": 24
+      },
+      "gemini:Gemini Neon (Medium)": {
+        "copies": 0,
+        "eligible": 24
+      },
+      "pooled": {
+        "copies": 0,
+        "eligible": 96
+      }
+    },
+    "contrasts": {
+      "codex:gpt-6.2-sol": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "kept_items": 8,
+        "changed_items": 4
+      },
+      "codex:gpt-6.3-astra": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "kept_items": 8,
+        "changed_items": 4
+      },
+      "gemini:Gemini Hydrogen (Medium)": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "kept_items": 8,
+        "changed_items": 4
+      },
+      "gemini:Gemini Neon (Medium)": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "kept_items": 8,
+        "changed_items": 4
+      },
+      "pooled": {
+        "estimate": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "kept_items": 8,
+        "changed_items": 4
+      }
+    }
+  },
+  "run1": "r1-local-answer-only/summary.json"
+}

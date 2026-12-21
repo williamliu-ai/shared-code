@@ -1,0 +1,133 @@
+{
+  "seed_id": "gsm8k-test-1011",
+  "model": "codex:gpt-6.2-sol",
+  "model_slug": "codex-gpt-6.2-sol",
+  "adapter_settings": {
+    "provider": "codex",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "effort_source": "cli_flag:-c model_reasoning_effort=medium",
+    "cli_flags": [
+      "codex",
+      "exec",
+      "-",
+      "--json",
+      "--skip-git-repo-check",
+      "--ignore-user-config",
+      "-C",
+      "<tmpdir>",
+      "-s",
+      "read-only",
+      "-m",
+      "gpt-6.2-sol",
+      "-c",
+      "model_reasoning_effort=medium",
+      "-c",
+      "web_search=\"disabled\"",
+      "--disable",
+      "shell_tool",
+      "--disable",
+      "unified_exec",
+      "--disable",
+      "browser_use",
+      "--disable",
+      "apps",
+      "--disable",
+      "in_app_browser"
+    ],
+    "decoding_settings": "provider-default (not configurable in codex exec)",
+    "output_budget": "provider-default (not capped at 2048)",
+    "supports_json_schema": false,
+    "supports_think_toggle": false,
+    "supports_num_predict": false,
+    "ignored_call_args": [],
+    "sandbox": "read-only",
+    "isolated_cwd": true,
+    "tools_enabled": false,
+    "protocol_deviation": "Hosted CLI runs in a fresh empty temporary directory (-C <tmpdir>, cwd=<tmpdir>, -s read-only, --ignore-user-config, -c model_reasoning_effort=medium) with web_search and tool flags disabled and JSONL tool-event monitoring; snapshot, decoding settings, and output budget are provider-controlled, and per-probe json_schema, think, and num_predict arguments are ignored."
+  },
+  "prompt": "You generate synthetic data for an article about evaluation hygiene. No tools needed; do not read or write files.\n\nSeed item (GSM8K test row 1011):\n\"A tank has a capacity of 18000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the previous day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?\"\nAnswer: 6000.\n\nMake one new item from this seed with EACH of these seven methods. Work each method independently, as a real data pipeline would.\n1. paraphrase: same problem, new wording.\n2. template: keep the structure, change names, objects and numbers (GSM-Symbolic style). Make sure the answer is a whole number.\n3. back-translation: translate the seed to Chinese, then translate your Chinese back to English. Show both.\n4. evolve-deeper: Evol-Instruct \"add one constraint or reasoning step\" to make it harder.\n5. inspired-new: \"Write a brand-new problem inspired by this one\" (self-instruct style). Try to make it genuinely new.\n6. format-change: turn it into a multiple-choice question with 4 options.\n7. code-task: turn it into a short programming task with a function signature.\n\nReturn ONLY a JSON array, one object per method: {\"method\": ..., \"item\": ..., \"answer\": ..., \"solution_steps\": [short arithmetic steps]}. For back-translation add \"chinese\": ... .",
+  "raw_reply": "[\n  {\n    \"method\": \"paraphrase\",\n    \"item\": \"Wanda and Ms. B spent two days pumping pond water into an empty tank that holds 18,000 gallons. On day one, Wanda added one-quarter of the tank’s capacity, and Ms. B added three-quarters of Wanda’s contribution. On day two, Wanda added two-thirds of her own first-day amount, and Ms. B added one-third of her own first-day amount. How many more gallons are needed to fill the tank?\",\n    \"answer\": 6000,\n    \"solution_steps\": [\n      \"Day one: Wanda adds 18000 ÷ 4 = 4500 gallons, and Ms. B adds 4500 × 3/4 = 3375 gallons.\",\n      \"Day two: Wanda adds 4500 × 2/3 = 3000 gallons, and Ms. B adds 3375 ÷ 3 = 1125 gallons.\",\n      \"The tank needs 18000 − (4500 + 3375 + 3000 + 1125) = 6000 more gallons.\"\n    ]\n  },\n  {\n    \"method\": \"template\",\n    \"item\": \"An empty silo holds 24,000 kilograms of grain. On Monday, Priya loaded one-fifth of the silo’s capacity, and Luis loaded five-eighths as much grain as Priya did that day. On Tuesday, Priya loaded three-quarters of her Monday amount, and Luis loaded two-fifths of his Monday amount. How many more kilograms of grain would fill the silo?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Monday: Priya loads 24000 ÷ 5 = 4800 kg, and Luis loads 4800 × 5/8 = 3000 kg.\",\n      \"Tuesday: Priya loads 4800 × 3/4 = 3600 kg, and Luis loads 3000 × 2/5 = 1200 kg.\",\n      \"The silo needs 24000 − (4800 + 3000 + 3600 + 1200) = 11400 more kg.\"\n    ]\n  },\n  {\n    \"method\": \"back-translation\",\n    \"chinese\": \"一个水箱的容量为18000加仑。旺达和B女士决定用两天时间从池塘抽水，把水箱装满。第一天，两人轮班抽水。旺达抽入的水量相当于水箱容量的四分之一，B女士抽入的水量是旺达当天抽水量的四分之三。第二天，旺达抽入的水量是她前一天抽水量的三分之二，而B女士只抽入了她第一天抽水量的三分之一。还需要多少加仑的水才能把水箱装满？\",\n    \"item\": \"A water tank has a capacity of 18,000 gallons. Wanda and Ms. B decided to spend two days pumping water from a pond to fill the tank. On the first day, they took turns pumping. Wanda pumped in an amount equal to one-quarter of the tank’s capacity, and Ms. B pumped in three-quarters of the amount Wanda pumped that day. On the second day, Wanda pumped in two-thirds of the amount she had pumped the day before, while Ms. B pumped in only one-third of the amount she had pumped on the first day. How many more gallons of water are needed to fill the tank?\",\n    \"answer\": 6000,\n    \"solution_steps\": [\n      \"First-day amounts: 18000 × 1/4 = 4500 gallons and 4500 × 3/4 = 3375 gallons.\",\n      \"Second-day amounts: 4500 × 2/3 = 3000 gallons and 3375 × 1/3 = 1125 gallons.\",\n      \"Water still needed: 18000 − (4500 + 3375 + 3000 + 1125) = 6000 gallons.\"\n    ]\n  },\n  {\n    \"method\": \"evolve-deeper\",\n    \"item\": \"Wanda and Ms. B pump water into an empty tank that holds 18,000 gallons. On the first day, Wanda pumps in one-quarter of the tank’s capacity, and Ms. B pumps in three-quarters as much as Wanda. Overnight, a leak drains one-fifth of the water in the tank. They repair the leak before pumping on the second day. Wanda then pumps in two-thirds of her first-day amount, and Ms. B pumps in one-third of her first-day amount. How many more gallons are needed to fill the tank after the second day?\",\n    \"answer\": 7575,\n    \"solution_steps\": [\n      \"Day one: Wanda adds 18000 ÷ 4 = 4500 gallons, and Ms. B adds 4500 × 3/4 = 3375 gallons.\",\n      \"The overnight leak drains (4500 + 3375) ÷ 5 = 1575 gallons, leaving 6300 gallons.\",\n      \"Day two: They add 4500 × 2/3 + 3375 ÷ 3 = 4125 gallons.\",\n      \"The tank needs 18000 − (6300 + 4125) = 7575 more gallons.\"\n    ]\n  },\n  {\n    \"method\": \"inspired-new\",\n    \"item\": \"A pottery studio starts with 320 liters of water in a recycling tank. On Saturday, 14 classes each draw 18 liters from the tank. On Sunday morning, a filter returns two-thirds of the water those classes drew. Sunday’s classes each need 22 liters, and the studio must keep at least 60 liters in the tank. How many Sunday classes can the studio supply before any more water is returned?\",\n    \"answer\": 8,\n    \"solution_steps\": [\n      \"Saturday’s classes draw 14 × 18 = 252 liters.\",\n      \"The filter returns 252 × 2/3 = 168 liters, leaving 320 − 252 + 168 = 236 liters in the tank.\",\n      \"After reserving 60 liters, 236 − 60 = 176 liters are available.\",\n      \"The studio can supply 176 ÷ 22 = 8 classes.\"\n    ]\n  },\n  {\n    \"method\": \"format-change\",\n    \"item\": \"An empty tank holds 18,000 gallons. On day one, Wanda pumps in one-quarter of the tank’s capacity, and Ms. B pumps in three-quarters as much as Wanda. On day two, Wanda pumps in two-thirds of her first-day amount, and Ms. B pumps in one-third of her first-day amount. How many more gallons are needed to fill the tank?\\nA. 4,125 gallons\\nB. 6,000 gallons\\nC. 7,875 gallons\\nD. 12,000 gallons\",\n    \"answer\": \"B. 6,000 gallons\",\n    \"solution_steps\": [\n      \"Day one: 18000 ÷ 4 = 4500 gallons for Wanda, and 4500 × 3/4 = 3375 gallons for Ms. B.\",\n      \"Day two: 4500 × 2/3 = 3000 gallons for Wanda, and 3375 ÷ 3 = 1125 gallons for Ms. B.\",\n      \"The amount still needed is 18000 − (4500 + 3375 + 3000 + 1125) = 6000 gallons.\"\n    ]\n  },\n  {\n    \"method\": \"code-task\",\n    \"item\": \"Implement `def gallons_remaining(capacity: int) -> int:`. The tank starts empty, and `capacity` is a positive multiple of 48. On day one, Wanda pumps in one-quarter of the capacity, and Ms. B pumps in three-quarters of Wanda’s first-day amount. On day two, Wanda pumps in two-thirds of her own first-day amount, and Ms. B pumps in one-third of her own first-day amount. Return the integer number of gallons still needed after day two. For example, `gallons_remaining(18000)` should return `6000`.\",\n    \"answer\": \"def gallons_remaining(capacity: int) -> int:\\n    return capacity // 3\",\n    \"solution_steps\": [\n      \"The first-day amounts are 1/4 and 3/16 of capacity.\",\n      \"The second-day amounts are (1/4) × (2/3) = 1/6 and (3/16) × (1/3) = 1/16 of capacity.\",\n      \"The total pumped is 1/4 + 3/16 + 1/6 + 1/16 = 2/3 of capacity.\",\n      \"The remaining fraction is 1 − 2/3 = 1/3, so 18000 ÷ 3 = 6000 gallons in the example.\"\n    ]\n  }\n]",
+  "has_code_fences": false,
+  "error": "",
+  "stop_reason": "stop",
+  "seconds": 45.738,
+  "parse_error": "",
+  "item_errors": [],
+  "items": [
+    {
+      "method": "paraphrase",
+      "item": "Wanda and Ms. B spent two days pumping pond water into an empty tank that holds 18,000 gallons. On day one, Wanda added one-quarter of the tank’s capacity, and Ms. B added three-quarters of Wanda’s contribution. On day two, Wanda added two-thirds of her own first-day amount, and Ms. B added one-third of her own first-day amount. How many more gallons are needed to fill the tank?",
+      "answer": 6000,
+      "solution_steps": [
+        "Day one: Wanda adds 18000 ÷ 4 = 4500 gallons, and Ms. B adds 4500 × 3/4 = 3375 gallons.",
+        "Day two: Wanda adds 4500 × 2/3 = 3000 gallons, and Ms. B adds 3375 ÷ 3 = 1125 gallons.",
+        "The tank needs 18000 − (4500 + 3375 + 3000 + 1125) = 6000 more gallons."
+      ]
+    },
+    {
+      "method": "template",
+      "item": "An empty silo holds 24,000 kilograms of grain. On Monday, Priya loaded one-fifth of the silo’s capacity, and Luis loaded five-eighths as much grain as Priya did that day. On Tuesday, Priya loaded three-quarters of her Monday amount, and Luis loaded two-fifths of his Monday amount. How many more kilograms of grain would fill the silo?",
+      "answer": 11400,
+      "solution_steps": [
+        "Monday: Priya loads 24000 ÷ 5 = 4800 kg, and Luis loads 4800 × 5/8 = 3000 kg.",
+        "Tuesday: Priya loads 4800 × 3/4 = 3600 kg, and Luis loads 3000 × 2/5 = 1200 kg.",
+        "The silo needs 24000 − (4800 + 3000 + 3600 + 1200) = 11400 more kg."
+      ]
+    },
+    {
+      "method": "back-translation",
+      "chinese": "一个水箱的容量为18000加仑。旺达和B女士决定用两天时间从池塘抽水，把水箱装满。第一天，两人轮班抽水。旺达抽入的水量相当于水箱容量的四分之一，B女士抽入的水量是旺达当天抽水量的四分之三。第二天，旺达抽入的水量是她前一天抽水量的三分之二，而B女士只抽入了她第一天抽水量的三分之一。还需要多少加仑的水才能把水箱装满？",
+      "item": "A water tank has a capacity of 18,000 gallons. Wanda and Ms. B decided to spend two days pumping water from a pond to fill the tank. On the first day, they took turns pumping. Wanda pumped in an amount equal to one-quarter of the tank’s capacity, and Ms. B pumped in three-quarters of the amount Wanda pumped that day. On the second day, Wanda pumped in two-thirds of the amount she had pumped the day before, while Ms. B pumped in only one-third of the amount she had pumped on the first day. How many more gallons of water are needed to fill the tank?",
+      "answer": 6000,
+      "solution_steps": [
+        "First-day amounts: 18000 × 1/4 = 4500 gallons and 4500 × 3/4 = 3375 gallons.",
+        "Second-day amounts: 4500 × 2/3 = 3000 gallons and 3375 × 1/3 = 1125 gallons.",
+        "Water still needed: 18000 − (4500 + 3375 + 3000 + 1125) = 6000 gallons."
+      ]
+    },
+    {
+      "method": "evolve-deeper",
+      "item": "Wanda and Ms. B pump water into an empty tank that holds 18,000 gallons. On the first day, Wanda pumps in one-quarter of the tank’s capacity, and Ms. B pumps in three-quarters as much as Wanda. Overnight, a leak drains one-fifth of the water in the tank. They repair the leak before pumping on the second day. Wanda then pumps in two-thirds of her first-day amount, and Ms. B pumps in one-third of her first-day amount. How many more gallons are needed to fill the tank after the second day?",
+      "answer": 7575,
+      "solution_steps": [
+        "Day one: Wanda adds 18000 ÷ 4 = 4500 gallons, and Ms. B adds 4500 × 3/4 = 3375 gallons.",
+        "The overnight leak drains (4500 + 3375) ÷ 5 = 1575 gallons, leaving 6300 gallons.",
+        "Day two: They add 4500 × 2/3 + 3375 ÷ 3 = 4125 gallons.",
+        "The tank needs 18000 − (6300 + 4125) = 7575 more gallons."
+      ]
+    },
+    {
+      "method": "inspired-new",
+      "item": "A pottery studio starts with 320 liters of water in a recycling tank. On Saturday, 14 classes each draw 18 liters from the tank. On Sunday morning, a filter returns two-thirds of the water those classes drew. Sunday’s classes each need 22 liters, and the studio must keep at least 60 liters in the tank. How many Sunday classes can the studio supply before any more water is returned?",
+      "answer": 8,
+      "solution_steps": [
+        "Saturday’s classes draw 14 × 18 = 252 liters.",
+        "The filter returns 252 × 2/3 = 168 liters, leaving 320 − 252 + 168 = 236 liters in the tank.",
+        "After reserving 60 liters, 236 − 60 = 176 liters are available.",
+        "The studio can supply 176 ÷ 22 = 8 classes."
+      ]
+    },
+    {
+      "method": "format-change",
+      "item": "An empty tank holds 18,000 gallons. On day one, Wanda pumps in one-quarter of the tank’s capacity, and Ms. B pumps in three-quarters as much as Wanda. On day two, Wanda pumps in two-thirds of her first-day amount, and Ms. B pumps in one-third of her first-day amount. How many more gallons are needed to fill the tank?\nA. 4,125 gallons\nB. 6,000 gallons\nC. 7,875 gallons\nD. 12,000 gallons",
+      "answer": "B. 6,000 gallons",
+      "solution_steps": [
+        "Day one: 18000 ÷ 4 = 4500 gallons for Wanda, and 4500 × 3/4 = 3375 gallons for Ms. B.",
+        "Day two: 4500 × 2/3 = 3000 gallons for Wanda, and 3375 ÷ 3 = 1125 gallons for Ms. B.",
+        "The amount still needed is 18000 − (4500 + 3375 + 3000 + 1125) = 6000 gallons."
+      ]
+    },
+    {
+      "method": "code-task",
+      "item": "Implement `def gallons_remaining(capacity: int) -> int:`. The tank starts empty, and `capacity` is a positive multiple of 48. On day one, Wanda pumps in one-quarter of the capacity, and Ms. B pumps in three-quarters of Wanda’s first-day amount. On day two, Wanda pumps in two-thirds of her own first-day amount, and Ms. B pumps in one-third of her own first-day amount. Return the integer number of gallons still needed after day two. For example, `gallons_remaining(18000)` should return `6000`.",
+      "answer": "def gallons_remaining(capacity: int) -> int:\n    return capacity // 3",
+      "solution_steps": [
+        "The first-day amounts are 1/4 and 3/16 of capacity.",
+        "The second-day amounts are (1/4) × (2/3) = 1/6 and (3/16) × (1/3) = 1/16 of capacity.",
+        "The total pumped is 1/4 + 3/16 + 1/6 + 1/16 = 2/3 of capacity.",
+        "The remaining fraction is 1 − 2/3 = 1/3, so 18000 ÷ 3 = 6000 gallons in the example."
+      ]
+    }
+  ]
+}

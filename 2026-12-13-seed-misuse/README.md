@@ -67,7 +67,7 @@ The scored grid reuses the structured pilot calls and contains 2,250 local repli
 
 ### Run 2 (cloud models, working shown)
 
-Run 1 (local models, JSON answer only) is archived in `results/solve_probe/r1-local-answer-only/` and is invalid for the main question: no model could show working and cold accuracy was 0%. Run 2 uses cloud solvers only (two Codex models and two Gemini models, no Claude and no local model), asks for working and a last line `Final answer: <number>`, and runs the seeds plus only the variants whose validated answer differs from their seed's. Two samples per cell, C0/C1/C2 as above.
+Run 1 (local models, JSON answer only) was invalid for the main question and is not published; Run 2 below replaces it.
 
 ```bash
 python3 solve_probe.py archive-r1     # move Run 1 raw rows and summaries into the archive

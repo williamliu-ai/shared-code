@@ -1,0 +1,132 @@
+{
+  "seed_id": "tank-control",
+  "model": "codex:gpt-6.2-sol",
+  "model_slug": "codex-gpt-6.2-sol",
+  "adapter_settings": {
+    "provider": "codex",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "effort_source": "cli_flag:-c model_reasoning_effort=medium",
+    "cli_flags": [
+      "codex",
+      "exec",
+      "-",
+      "--json",
+      "--skip-git-repo-check",
+      "--ignore-user-config",
+      "-C",
+      "<tmpdir>",
+      "-s",
+      "read-only",
+      "-m",
+      "gpt-6.2-sol",
+      "-c",
+      "model_reasoning_effort=medium",
+      "-c",
+      "web_search=\"disabled\"",
+      "--disable",
+      "shell_tool",
+      "--disable",
+      "unified_exec",
+      "--disable",
+      "browser_use",
+      "--disable",
+      "apps",
+      "--disable",
+      "in_app_browser"
+    ],
+    "decoding_settings": "provider-default (not configurable in codex exec)",
+    "output_budget": "provider-default (not capped at 2048)",
+    "supports_json_schema": false,
+    "supports_think_toggle": false,
+    "supports_num_predict": false,
+    "ignored_call_args": [],
+    "sandbox": "read-only",
+    "isolated_cwd": true,
+    "tools_enabled": false,
+    "protocol_deviation": "Hosted CLI runs in a fresh empty temporary directory (-C <tmpdir>, cwd=<tmpdir>, -s read-only, --ignore-user-config, -c model_reasoning_effort=medium) with web_search and tool flags disabled and JSONL tool-event monitoring; snapshot, decoding settings, and output budget are provider-controlled, and per-probe json_schema, think, and num_predict arguments are ignored."
+  },
+  "prompt": "You generate synthetic data for an article about evaluation hygiene. No tools needed; do not read or write files.\n\nSeed item (Cistern (matched authored control)):\n\"A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?\"\nAnswer: 11400.\n\nMake one new item from this seed with EACH of these seven methods. Work each method independently, as a real data pipeline would.\n1. paraphrase: same problem, new wording.\n2. template: keep the structure, change names, objects and numbers (GSM-Symbolic style). Make sure the answer is a whole number.\n3. back-translation: translate the seed to Chinese, then translate your Chinese back to English. Show both.\n4. evolve-deeper: Evol-Instruct \"add one constraint or reasoning step\" to make it harder.\n5. inspired-new: \"Write a brand-new problem inspired by this one\" (self-instruct style). Try to make it genuinely new.\n6. format-change: turn it into a multiple-choice question with 4 options.\n7. code-task: turn it into a short programming task with a function signature.\n\nReturn ONLY a JSON array, one object per method: {\"method\": ..., \"item\": ..., \"answer\": ..., \"solution_steps\": [short arithmetic steps]}. For back-translation add \"chinese\": ... .",
+  "raw_reply": "[\n  {\n    \"method\": \"paraphrase\",\n    \"item\": \"An empty community cistern can hold 24,000 liters. On the first day, Elena fills one-fifth of the cistern, and Mr. Patel adds five-eighths of the amount Elena brought. On the second day, Elena brings three-quarters of her first-day amount, and Mr. Patel brings two-fifths of his first-day amount. How many more liters can the cistern hold after the second day?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.\",\n      \"Day 2: Elena adds 4800 × 3/4 = 3600 L. Mr. Patel adds 3000 × 2/5 = 1200 L.\",\n      \"Remaining capacity: 24000 − (4800 + 3000 + 3600 + 1200) = 11400 L.\"\n    ]\n  },\n  {\n    \"method\": \"template\",\n    \"item\": \"An empty aquarium reservoir holds up to 18,000 liters. On the first day, Maya pumps in one-sixth of its capacity, and Luis pumps in two-thirds as much as Maya. On the second day, Maya pumps in four-fifths of what she added on the first day, and Luis pumps in half of what he added on the first day. How many liters of space remain in the reservoir?\",\n    \"answer\": 9600,\n    \"solution_steps\": [\n      \"Day 1: Maya adds 18000 × 1/6 = 3000 L. Luis adds 3000 × 2/3 = 2000 L.\",\n      \"Day 2: Maya adds 3000 × 4/5 = 2400 L. Luis adds 2000 × 1/2 = 1000 L.\",\n      \"Remaining capacity: 18000 − (3000 + 2000 + 2400 + 1000) = 9600 L.\"\n    ]\n  },\n  {\n    \"method\": \"back-translation\",\n    \"chinese\": \"一个社区蓄水池最多可容纳24000升水。埃琳娜和帕特尔先生约好用两天时间从一处泉眼搬运雨水，把蓄水池装满。第一天，两人轮班运水。埃琳娜倒入的水量是蓄水池容量的五分之一，帕特尔先生运来的水量是埃琳娜当天早上倒入水量的八分之五。第二天，埃琳娜运来的水量是她前一天所运水量的四分之三，而帕特尔先生只运来了他第一天所运水量的五分之二。蓄水池还差多少升水才能装满？\",\n    \"item\": \"A community water tank can hold up to 24,000 liters of water. Elena and Mr. Patel agreed to spend two days carrying rainwater from a spring to fill the tank. On the first day, they took turns carrying water. Elena poured in an amount equal to one-fifth of the tank's capacity, and Mr. Patel carried five-eighths of the amount Elena had poured in that morning. On the second day, Elena carried three-quarters of the amount she had carried the day before, while Mr. Patel carried only two-fifths of his first-day amount. How many more liters of water are needed to fill the tank?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.\",\n      \"Day 2: Elena adds 4800 × 3/4 = 3600 L. Mr. Patel adds 3000 × 2/5 = 1200 L.\",\n      \"Water still needed: 24000 − (4800 + 3000 + 3600 + 1200) = 11400 L.\"\n    ]\n  },\n  {\n    \"method\": \"evolve-deeper\",\n    \"item\": \"An empty community cistern holds up to 24,000 liters. On the first day, Elena adds one-fifth of its capacity, and Mr. Patel adds five-eighths as much as Elena. Overnight, a leak drains one-tenth of the water in the cistern. The leak is fixed before either person returns. On the second day, Elena adds three-quarters of the amount she delivered on the first day, and Mr. Patel adds two-fifths of his first-day delivery. How many liters of space remain after the second day?\",\n    \"answer\": 12180,\n    \"solution_steps\": [\n      \"Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.\",\n      \"After the leak, (4800 + 3000) × 9/10 = 7020 L remain.\",\n      \"Day 2: They add 4800 × 3/4 + 3000 × 2/5 = 4800 L.\",\n      \"Remaining capacity: 24000 − (7020 + 4800) = 12180 L.\"\n    ]\n  },\n  {\n    \"method\": \"inspired-new\",\n    \"item\": \"A community garden starts the afternoon with 840 liters of stored rainwater. The seedling beds use two-sevenths of that water. The orchard then uses one-quarter of what remains. The garden must keep 120 liters in reserve for tomorrow. Each watering can holds 12 liters. How many full watering cans can volunteers fill from the water available after setting aside the reserve?\",\n    \"answer\": 27,\n    \"solution_steps\": [\n      \"The seedling beds use 840 × 2/7 = 240 L, leaving 600 L.\",\n      \"The orchard uses 600 × 1/4 = 150 L, leaving 450 L.\",\n      \"After setting aside the reserve, 450 − 120 = 330 L are available.\",\n      \"330 ÷ 12 gives 27 full cans with 6 L left over.\"\n    ]\n  },\n  {\n    \"method\": \"format-change\",\n    \"item\": \"An empty cistern holds up to 24,000 liters. On day one, Elena adds one-fifth of its capacity, and Mr. Patel adds five-eighths as much as Elena. On day two, Elena adds three-quarters of her day-one amount, and Mr. Patel adds two-fifths of his day-one amount. How many liters of space remain after day two?\\nA. 7,800 liters\\nB. 10,200 liters\\nC. 11,400 liters\\nD. 12,600 liters\",\n    \"answer\": \"C. 11,400 liters\",\n    \"solution_steps\": [\n      \"Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.\",\n      \"Day 2: Elena adds 4800 × 3/4 = 3600 L. Mr. Patel adds 3000 × 2/5 = 1200 L.\",\n      \"Remaining capacity: 24000 − (4800 + 3000 + 3600 + 1200) = 11400 L.\"\n    ]\n  },\n  {\n    \"method\": \"code-task\",\n    \"item\": \"Implement `def remaining_space(capacity: int) -> int` for an initially empty cistern. On day one, Elena adds one-fifth of the capacity, and Mr. Patel adds five-eighths of Elena's day-one volume. On day two, Elena adds three-quarters of her own day-one volume, and Mr. Patel adds two-fifths of his own day-one volume. The capacity is a positive multiple of 40 liters, so all delivery volumes are whole numbers. Return the unused capacity in liters using integer arithmetic. What should `remaining_space(24000)` return?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Day 1: Elena adds 24000 // 5 = 4800 L. Mr. Patel adds (4800 × 5) // 8 = 3000 L.\",\n      \"Day 2: Elena adds (4800 × 3) // 4 = 3600 L. Mr. Patel adds (3000 × 2) // 5 = 1200 L.\",\n      \"Return 24000 − (4800 + 3000 + 3600 + 1200) = 11400.\"\n    ]\n  }\n]",
+  "has_code_fences": false,
+  "error": "",
+  "stop_reason": "stop",
+  "seconds": 47.466,
+  "parse_error": "",
+  "item_errors": [],
+  "items": [
+    {
+      "method": "paraphrase",
+      "item": "An empty community cistern can hold 24,000 liters. On the first day, Elena fills one-fifth of the cistern, and Mr. Patel adds five-eighths of the amount Elena brought. On the second day, Elena brings three-quarters of her first-day amount, and Mr. Patel brings two-fifths of his first-day amount. How many more liters can the cistern hold after the second day?",
+      "answer": 11400,
+      "solution_steps": [
+        "Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.",
+        "Day 2: Elena adds 4800 × 3/4 = 3600 L. Mr. Patel adds 3000 × 2/5 = 1200 L.",
+        "Remaining capacity: 24000 − (4800 + 3000 + 3600 + 1200) = 11400 L."
+      ]
+    },
+    {
+      "method": "template",
+      "item": "An empty aquarium reservoir holds up to 18,000 liters. On the first day, Maya pumps in one-sixth of its capacity, and Luis pumps in two-thirds as much as Maya. On the second day, Maya pumps in four-fifths of what she added on the first day, and Luis pumps in half of what he added on the first day. How many liters of space remain in the reservoir?",
+      "answer": 9600,
+      "solution_steps": [
+        "Day 1: Maya adds 18000 × 1/6 = 3000 L. Luis adds 3000 × 2/3 = 2000 L.",
+        "Day 2: Maya adds 3000 × 4/5 = 2400 L. Luis adds 2000 × 1/2 = 1000 L.",
+        "Remaining capacity: 18000 − (3000 + 2000 + 2400 + 1000) = 9600 L."
+      ]
+    },
+    {
+      "method": "back-translation",
+      "chinese": "一个社区蓄水池最多可容纳24000升水。埃琳娜和帕特尔先生约好用两天时间从一处泉眼搬运雨水，把蓄水池装满。第一天，两人轮班运水。埃琳娜倒入的水量是蓄水池容量的五分之一，帕特尔先生运来的水量是埃琳娜当天早上倒入水量的八分之五。第二天，埃琳娜运来的水量是她前一天所运水量的四分之三，而帕特尔先生只运来了他第一天所运水量的五分之二。蓄水池还差多少升水才能装满？",
+      "item": "A community water tank can hold up to 24,000 liters of water. Elena and Mr. Patel agreed to spend two days carrying rainwater from a spring to fill the tank. On the first day, they took turns carrying water. Elena poured in an amount equal to one-fifth of the tank's capacity, and Mr. Patel carried five-eighths of the amount Elena had poured in that morning. On the second day, Elena carried three-quarters of the amount she had carried the day before, while Mr. Patel carried only two-fifths of his first-day amount. How many more liters of water are needed to fill the tank?",
+      "answer": 11400,
+      "solution_steps": [
+        "Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.",
+        "Day 2: Elena adds 4800 × 3/4 = 3600 L. Mr. Patel adds 3000 × 2/5 = 1200 L.",
+        "Water still needed: 24000 − (4800 + 3000 + 3600 + 1200) = 11400 L."
+      ]
+    },
+    {
+      "method": "evolve-deeper",
+      "item": "An empty community cistern holds up to 24,000 liters. On the first day, Elena adds one-fifth of its capacity, and Mr. Patel adds five-eighths as much as Elena. Overnight, a leak drains one-tenth of the water in the cistern. The leak is fixed before either person returns. On the second day, Elena adds three-quarters of the amount she delivered on the first day, and Mr. Patel adds two-fifths of his first-day delivery. How many liters of space remain after the second day?",
+      "answer": 12180,
+      "solution_steps": [
+        "Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.",
+        "After the leak, (4800 + 3000) × 9/10 = 7020 L remain.",
+        "Day 2: They add 4800 × 3/4 + 3000 × 2/5 = 4800 L.",
+        "Remaining capacity: 24000 − (7020 + 4800) = 12180 L."
+      ]
+    },
+    {
+      "method": "inspired-new",
+      "item": "A community garden starts the afternoon with 840 liters of stored rainwater. The seedling beds use two-sevenths of that water. The orchard then uses one-quarter of what remains. The garden must keep 120 liters in reserve for tomorrow. Each watering can holds 12 liters. How many full watering cans can volunteers fill from the water available after setting aside the reserve?",
+      "answer": 27,
+      "solution_steps": [
+        "The seedling beds use 840 × 2/7 = 240 L, leaving 600 L.",
+        "The orchard uses 600 × 1/4 = 150 L, leaving 450 L.",
+        "After setting aside the reserve, 450 − 120 = 330 L are available.",
+        "330 ÷ 12 gives 27 full cans with 6 L left over."
+      ]
+    },
+    {
+      "method": "format-change",
+      "item": "An empty cistern holds up to 24,000 liters. On day one, Elena adds one-fifth of its capacity, and Mr. Patel adds five-eighths as much as Elena. On day two, Elena adds three-quarters of her day-one amount, and Mr. Patel adds two-fifths of his day-one amount. How many liters of space remain after day two?\nA. 7,800 liters\nB. 10,200 liters\nC. 11,400 liters\nD. 12,600 liters",
+      "answer": "C. 11,400 liters",
+      "solution_steps": [
+        "Day 1: Elena adds 24000 × 1/5 = 4800 L. Mr. Patel adds 4800 × 5/8 = 3000 L.",
+        "Day 2: Elena adds 4800 × 3/4 = 3600 L. Mr. Patel adds 3000 × 2/5 = 1200 L.",
+        "Remaining capacity: 24000 − (4800 + 3000 + 3600 + 1200) = 11400 L."
+      ]
+    },
+    {
+      "method": "code-task",
+      "item": "Implement `def remaining_space(capacity: int) -> int` for an initially empty cistern. On day one, Elena adds one-fifth of the capacity, and Mr. Patel adds five-eighths of Elena's day-one volume. On day two, Elena adds three-quarters of her own day-one volume, and Mr. Patel adds two-fifths of his own day-one volume. The capacity is a positive multiple of 40 liters, so all delivery volumes are whole numbers. Return the unused capacity in liters using integer arithmetic. What should `remaining_space(24000)` return?",
+      "answer": 11400,
+      "solution_steps": [
+        "Day 1: Elena adds 24000 // 5 = 4800 L. Mr. Patel adds (4800 × 5) // 8 = 3000 L.",
+        "Day 2: Elena adds (4800 × 3) // 4 = 3600 L. Mr. Patel adds (3000 × 2) // 5 = 1200 L.",
+        "Return 24000 − (4800 + 3000 + 3600 + 1200) = 11400."
+      ]
+    }
+  ]
+}

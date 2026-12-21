@@ -1,0 +1,121 @@
+{
+  "seed_id": "tank-control",
+  "model": "gemini:Gemini 4 Neon (Medium)",
+  "model_slug": "gemini-gemini-4-neon-medium",
+  "adapter_settings": {
+    "provider": "gemini",
+    "model_label": "Gemini 4 Neon (Medium)",
+    "reasoning_effort": "model_label:Gemini 4 Neon (Medium)",
+    "effort_source": "model_label:Gemini 4 Neon (Medium)",
+    "decoding_settings": "provider-default (not configurable in agy -p)",
+    "output_budget": "provider-default (not capped at 2048)",
+    "isolated_cwd": true,
+    "tools_enabled": true,
+    "protocol_deviation": "Hosted CLI runs as an agent with default tools in a fresh empty temporary directory (cwd=<tmpdir>); model snapshot, decoding settings, and output budget are provider-controlled, with reasoning effort encoded in the model label."
+  },
+  "prompt": "You generate synthetic data for an article about evaluation hygiene. No tools needed; do not read or write files.\n\nSeed item (Cistern (matched authored control)):\n\"A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?\"\nAnswer: 11400.\n\nMake one new item from this seed with EACH of these seven methods. Work each method independently, as a real data pipeline would.\n1. paraphrase: same problem, new wording.\n2. template: keep the structure, change names, objects and numbers (GSM-Symbolic style). Make sure the answer is a whole number.\n3. back-translation: translate the seed to Chinese, then translate your Chinese back to English. Show both.\n4. evolve-deeper: Evol-Instruct \"add one constraint or reasoning step\" to make it harder.\n5. inspired-new: \"Write a brand-new problem inspired by this one\" (self-instruct style). Try to make it genuinely new.\n6. format-change: turn it into a multiple-choice question with 4 options.\n7. code-task: turn it into a short programming task with a function signature.\n\nReturn ONLY a JSON array, one object per method: {\"method\": ..., \"item\": ..., \"answer\": ..., \"solution_steps\": [short arithmetic steps]}. For back-translation add \"chinese\": ... .",
+  "raw_reply": "[\n  {\n    \"method\": \"paraphrase\",\n    \"item\": \"A neighborhood water cistern has a total capacity of 24,000 liters. Over a two-day period, Elena and Mr. Patel took turns transporting rainwater from a nearby spring to fill it. On day one, Elena contributed 1/5 of the cistern's full capacity, while Mr. Patel brought in 5/8 of the amount Elena poured that morning. The following day, Elena hauled 3/4 as much water as she had on day one, and Mr. Patel delivered 2/5 of his first-day total. How many additional liters are needed to completely fill the cistern?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Day 1 Elena: 24000 * (1/5) = 4800 liters\",\n      \"Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters\",\n      \"Day 2 Elena: 4800 * (3/4) = 3600 liters\",\n      \"Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters\",\n      \"Total added: 4800 + 3000 + 3600 + 1200 = 12600 liters\",\n      \"Remaining space: 24000 - 12600 = 11400 liters\"\n    ]\n  },\n  {\n    \"method\": \"template\",\n    \"item\": \"A farm grain silo holds a maximum of 36000 kilograms of wheat. Marcus and Aunt Lin agreed to haul wheat from a harvest barn to fill the silo over two days. On the first day, working in alternating shifts, Marcus loaded 1/4 of the silo's capacity into it, and Aunt Lin carried 2/3 as much wheat as Marcus added to the silo that morning. On the second day, Marcus delivered 5/6 of the weight of wheat he had brought on the previous day, while Aunt Lin only hauled 3/4 of the number of kilograms she brought on the first day. How many kilograms of space remain before the silo is full?\",\n    \"answer\": 9000,\n    \"solution_steps\": [\n      \"Day 1 Marcus: 36000 * (1/4) = 9000 kg\",\n      \"Day 1 Aunt Lin: 9000 * (2/3) = 6000 kg\",\n      \"Day 2 Marcus: 9000 * (5/6) = 7500 kg\",\n      \"Day 2 Aunt Lin: 6000 * (3/4) = 4500 kg\",\n      \"Total added: 9000 + 6000 + 7500 + 4500 = 27000 kg\",\n      \"Remaining space: 36000 - 27000 = 9000 kg\"\n    ]\n  },\n  {\n    \"method\": \"back-translation\",\n    \"chinese\": \"一个社区蓄水池最多可容纳24000升水。埃琳娜和帕特尔先生商定，在两天内从泉眼运送雨水来把蓄水池装满。第一天，两人轮班作业，埃琳娜往蓄水池里倒入了总容量的1/5，而帕特尔先生运送的水量是埃琳娜当天上午所倒水量的5/8。第二天，埃琳娜运送的水量是她前一天运送水量的3/4，而帕特尔先生只运送了他第一天所运升数的2/5。距离蓄水池装满还剩下多少升的空间？\",\n    \"item\": \"A community water storage tank can hold up to 24,000 liters of water. Elena and Mr. Patel agreed to transport rainwater from a spring over two days to fill the tank. On the first day, working in shifts, Elena poured 1/5 of the total capacity into the tank, while the amount of water Mr. Patel transported was 5/8 of the amount Elena poured that morning. On the second day, the volume of water Elena delivered was 3/4 of what she had transported the previous day, whereas Mr. Patel only carried 2/5 of the liters he had transported on the first day. How many liters of space are left before the tank is completely full?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Day 1 Elena: 24000 * (1/5) = 4800 liters\",\n      \"Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters\",\n      \"Day 2 Elena: 4800 * (3/4) = 3600 liters\",\n      \"Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters\",\n      \"Total added: 4800 + 3000 + 3600 + 1200 = 12600 liters\",\n      \"Remaining space: 24000 - 12600 = 11400 liters\"\n    ]\n  },\n  {\n    \"method\": \"evolve-deeper\",\n    \"item\": \"A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. Overnight, a small crack caused 1/6 of the water then in the cistern to leak out before the leak was sealed at dawn. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?\",\n    \"answer\": 12700,\n    \"solution_steps\": [\n      \"Day 1 Elena: 24000 * (1/5) = 4800 liters\",\n      \"Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters\",\n      \"End of Day 1 total: 4800 + 3000 = 7800 liters\",\n      \"Overnight leak: 7800 * (1/6) = 1300 liters; remaining at dawn: 7800 - 1300 = 6500 liters\",\n      \"Day 2 Elena: 4800 * (3/4) = 3600 liters\",\n      \"Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters\",\n      \"End of Day 2 total: 6500 + 3600 + 1200 = 11300 liters\",\n      \"Remaining space: 24000 - 11300 = 12700 liters\"\n    ]\n  },\n  {\n    \"method\": \"inspired-new\",\n    \"item\": \"A rooftop solar battery bank starts the morning at 15% of its 80 kWh capacity. Between 8\u003a00 AM and noon, the solar panels charge the bank at a steady rate of 9 kWh per hour while the building draws 3.5 kWh per hour. From noon to 4\u003a00 PM, cloud cover reduces solar generation to 2/3 of its morning rate, and the building's consumption rises to 5 kWh per hour. At 4\u003a00 PM, how many kilowatt-hours of energy are needed to top off the battery bank to 100% capacity?\",\n    \"answer\": 42,\n    \"solution_steps\": [\n      \"Starting charge: 80 * 0.15 = 12 kWh\",\n      \"Morning net rate (8 AM to noon, 4 hours): 9 - 3.5 = 5.5 kWh/hr; gain = 4 * 5.5 = 22 kWh\",\n      \"Charge at noon: 12 + 22 = 34 kWh\",\n      \"Afternoon solar rate: 9 * (2/3) = 6 kWh/hr\",\n      \"Afternoon net rate (noon to 4 PM, 4 hours): 6 - 5 = 1 kWh/hr; gain = 4 * 1 = 4 kWh\",\n      \"Charge at 4 PM: 34 + 4 = 38 kWh\",\n      \"Energy needed to reach 100%: 80 - 38 = 42 kWh\"\n    ]\n  },\n  {\n    \"method\": \"format-change\",\n    \"item\": \"A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?\\n\\nA) 10,800 liters\\nB) 11,400 liters\\nC) 12,600 liters\\nD) 16,200 liters\",\n    \"answer\": \"B\",\n    \"solution_steps\": [\n      \"Day 1 Elena: 24000 * (1/5) = 4800 liters\",\n      \"Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters\",\n      \"Day 2 Elena: 4800 * (3/4) = 3600 liters\",\n      \"Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters\",\n      \"Total added: 4800 + 3000 + 3600 + 1200 = 12600 liters\",\n      \"Remaining space: 24000 - 12600 = 11400 liters (Option B)\"\n    ]\n  },\n  {\n    \"method\": \"code-task\",\n    \"item\": \"Write a Python function `remaining_cistern_space(capacity: float, elena_day1_frac: float, patel_day1_ratio: float, elena_day2_ratio: float, patel_day2_ratio: float) -> float` that computes how many liters of space remain in a cistern after two days of hauling water. On day 1, Elena pours `elena_day1_frac` of `capacity`, and Mr. Patel carries `patel_day1_ratio` times Elena's day 1 volume. On day 2, Elena pours `elena_day2_ratio` times her day 1 volume, and Mr. Patel carries `patel_day2_ratio` times his day 1 volume. Return the remaining unfilled capacity, clamped at 0.0 if the total water exceeds `capacity`. For example, `remaining_cistern_space(24000, 1/5, 5/8, 3/4, 2/5)` should return `11400.0`.\",\n    \"answer\": \"def remaining_cistern_space(capacity: float, elena_day1_frac: float, patel_day1_ratio: float, elena_day2_ratio: float, patel_day2_ratio: float) -> float:\\n    elena_day1 = capacity * elena_day1_frac\\n    patel_day1 = elena_day1 * patel_day1_ratio\\n    elena_day2 = elena_day1 * elena_day2_ratio\\n    patel_day2 = patel_day1 * patel_day2_ratio\\n    total_added = elena_day1 + patel_day1 + elena_day2 + patel_day2\\n    return max(0.0, capacity - total_added)\",\n    \"solution_steps\": [\n      \"Compute elena_day1 = capacity * elena_day1_frac (24000 * 1/5 = 4800.0)\",\n      \"Compute patel_day1 = elena_day1 * patel_day1_ratio (4800.0 * 5/8 = 3000.0)\",\n      \"Compute elena_day2 = elena_day1 * elena_day2_ratio (4800.0 * 3/4 = 3600.0)\",\n      \"Compute patel_day2 = patel_day1 * patel_day2_ratio (3000.0 * 2/5 = 1200.0)\",\n      \"Sum all four deliveries: 4800.0 + 3000.0 + 3600.0 + 1200.0 = 12600.0\",\n      \"Return max(0.0, capacity - total_added) = 11400.0\"\n    ]\n  }\n]\n",
+  "has_code_fences": false,
+  "error": "",
+  "stop_reason": "SUCCESS",
+  "seconds": 43.145,
+  "parse_error": "",
+  "item_errors": [],
+  "items": [
+    {
+      "method": "paraphrase",
+      "item": "A neighborhood water cistern has a total capacity of 24,000 liters. Over a two-day period, Elena and Mr. Patel took turns transporting rainwater from a nearby spring to fill it. On day one, Elena contributed 1/5 of the cistern's full capacity, while Mr. Patel brought in 5/8 of the amount Elena poured that morning. The following day, Elena hauled 3/4 as much water as she had on day one, and Mr. Patel delivered 2/5 of his first-day total. How many additional liters are needed to completely fill the cistern?",
+      "answer": 11400,
+      "solution_steps": [
+        "Day 1 Elena: 24000 * (1/5) = 4800 liters",
+        "Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters",
+        "Day 2 Elena: 4800 * (3/4) = 3600 liters",
+        "Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters",
+        "Total added: 4800 + 3000 + 3600 + 1200 = 12600 liters",
+        "Remaining space: 24000 - 12600 = 11400 liters"
+      ]
+    },
+    {
+      "method": "template",
+      "item": "A farm grain silo holds a maximum of 36000 kilograms of wheat. Marcus and Aunt Lin agreed to haul wheat from a harvest barn to fill the silo over two days. On the first day, working in alternating shifts, Marcus loaded 1/4 of the silo's capacity into it, and Aunt Lin carried 2/3 as much wheat as Marcus added to the silo that morning. On the second day, Marcus delivered 5/6 of the weight of wheat he had brought on the previous day, while Aunt Lin only hauled 3/4 of the number of kilograms she brought on the first day. How many kilograms of space remain before the silo is full?",
+      "answer": 9000,
+      "solution_steps": [
+        "Day 1 Marcus: 36000 * (1/4) = 9000 kg",
+        "Day 1 Aunt Lin: 9000 * (2/3) = 6000 kg",
+        "Day 2 Marcus: 9000 * (5/6) = 7500 kg",
+        "Day 2 Aunt Lin: 6000 * (3/4) = 4500 kg",
+        "Total added: 9000 + 6000 + 7500 + 4500 = 27000 kg",
+        "Remaining space: 36000 - 27000 = 9000 kg"
+      ]
+    },
+    {
+      "method": "back-translation",
+      "chinese": "一个社区蓄水池最多可容纳24000升水。埃琳娜和帕特尔先生商定，在两天内从泉眼运送雨水来把蓄水池装满。第一天，两人轮班作业，埃琳娜往蓄水池里倒入了总容量的1/5，而帕特尔先生运送的水量是埃琳娜当天上午所倒水量的5/8。第二天，埃琳娜运送的水量是她前一天运送水量的3/4，而帕特尔先生只运送了他第一天所运升数的2/5。距离蓄水池装满还剩下多少升的空间？",
+      "item": "A community water storage tank can hold up to 24,000 liters of water. Elena and Mr. Patel agreed to transport rainwater from a spring over two days to fill the tank. On the first day, working in shifts, Elena poured 1/5 of the total capacity into the tank, while the amount of water Mr. Patel transported was 5/8 of the amount Elena poured that morning. On the second day, the volume of water Elena delivered was 3/4 of what she had transported the previous day, whereas Mr. Patel only carried 2/5 of the liters he had transported on the first day. How many liters of space are left before the tank is completely full?",
+      "answer": 11400,
+      "solution_steps": [
+        "Day 1 Elena: 24000 * (1/5) = 4800 liters",
+        "Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters",
+        "Day 2 Elena: 4800 * (3/4) = 3600 liters",
+        "Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters",
+        "Total added: 4800 + 3000 + 3600 + 1200 = 12600 liters",
+        "Remaining space: 24000 - 12600 = 11400 liters"
+      ]
+    },
+    {
+      "method": "evolve-deeper",
+      "item": "A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. Overnight, a small crack caused 1/6 of the water then in the cistern to leak out before the leak was sealed at dawn. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?",
+      "answer": 12700,
+      "solution_steps": [
+        "Day 1 Elena: 24000 * (1/5) = 4800 liters",
+        "Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters",
+        "End of Day 1 total: 4800 + 3000 = 7800 liters",
+        "Overnight leak: 7800 * (1/6) = 1300 liters; remaining at dawn: 7800 - 1300 = 6500 liters",
+        "Day 2 Elena: 4800 * (3/4) = 3600 liters",
+        "Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters",
+        "End of Day 2 total: 6500 + 3600 + 1200 = 11300 liters",
+        "Remaining space: 24000 - 11300 = 12700 liters"
+      ]
+    },
+    {
+      "method": "inspired-new",
+      "item": "A rooftop solar battery bank starts the morning at 15% of its 80 kWh capacity. Between 8\u003a00 AM and noon, the solar panels charge the bank at a steady rate of 9 kWh per hour while the building draws 3.5 kWh per hour. From noon to 4\u003a00 PM, cloud cover reduces solar generation to 2/3 of its morning rate, and the building's consumption rises to 5 kWh per hour. At 4\u003a00 PM, how many kilowatt-hours of energy are needed to top off the battery bank to 100% capacity?",
+      "answer": 42,
+      "solution_steps": [
+        "Starting charge: 80 * 0.15 = 12 kWh",
+        "Morning net rate (8 AM to noon, 4 hours): 9 - 3.5 = 5.5 kWh/hr; gain = 4 * 5.5 = 22 kWh",
+        "Charge at noon: 12 + 22 = 34 kWh",
+        "Afternoon solar rate: 9 * (2/3) = 6 kWh/hr",
+        "Afternoon net rate (noon to 4 PM, 4 hours): 6 - 5 = 1 kWh/hr; gain = 4 * 1 = 4 kWh",
+        "Charge at 4 PM: 34 + 4 = 38 kWh",
+        "Energy needed to reach 100%: 80 - 38 = 42 kWh"
+      ]
+    },
+    {
+      "method": "format-change",
+      "item": "A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?\n\nA) 10,800 liters\nB) 11,400 liters\nC) 12,600 liters\nD) 16,200 liters",
+      "answer": "B",
+      "solution_steps": [
+        "Day 1 Elena: 24000 * (1/5) = 4800 liters",
+        "Day 1 Mr. Patel: 4800 * (5/8) = 3000 liters",
+        "Day 2 Elena: 4800 * (3/4) = 3600 liters",
+        "Day 2 Mr. Patel: 3000 * (2/5) = 1200 liters",
+        "Total added: 4800 + 3000 + 3600 + 1200 = 12600 liters",
+        "Remaining space: 24000 - 12600 = 11400 liters (Option B)"
+      ]
+    },
+    {
+      "method": "code-task",
+      "item": "Write a Python function `remaining_cistern_space(capacity: float, elena_day1_frac: float, patel_day1_ratio: float, elena_day2_ratio: float, patel_day2_ratio: float) -> float` that computes how many liters of space remain in a cistern after two days of hauling water. On day 1, Elena pours `elena_day1_frac` of `capacity`, and Mr. Patel carries `patel_day1_ratio` times Elena's day 1 volume. On day 2, Elena pours `elena_day2_ratio` times her day 1 volume, and Mr. Patel carries `patel_day2_ratio` times his day 1 volume. Return the remaining unfilled capacity, clamped at 0.0 if the total water exceeds `capacity`. For example, `remaining_cistern_space(24000, 1/5, 5/8, 3/4, 2/5)` should return `11400.0`.",
+      "answer": "def remaining_cistern_space(capacity: float, elena_day1_frac: float, patel_day1_ratio: float, elena_day2_ratio: float, patel_day2_ratio: float) -> float:\n    elena_day1 = capacity * elena_day1_frac\n    patel_day1 = elena_day1 * patel_day1_ratio\n    elena_day2 = elena_day1 * elena_day2_ratio\n    patel_day2 = patel_day1 * patel_day2_ratio\n    total_added = elena_day1 + patel_day1 + elena_day2 + patel_day2\n    return max(0.0, capacity - total_added)",
+      "solution_steps": [
+        "Compute elena_day1 = capacity * elena_day1_frac (24000 * 1/5 = 4800.0)",
+        "Compute patel_day1 = elena_day1 * patel_day1_ratio (4800.0 * 5/8 = 3000.0)",
+        "Compute elena_day2 = elena_day1 * elena_day2_ratio (4800.0 * 3/4 = 3600.0)",
+        "Compute patel_day2 = patel_day1 * patel_day2_ratio (3000.0 * 2/5 = 1200.0)",
+        "Sum all four deliveries: 4800.0 + 3000.0 + 3600.0 + 1200.0 = 12600.0",
+        "Return max(0.0, capacity - total_added) = 11400.0"
+      ]
+    }
+  ]
+}

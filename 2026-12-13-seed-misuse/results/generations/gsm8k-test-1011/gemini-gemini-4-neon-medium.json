@@ -1,0 +1,122 @@
+{
+  "seed_id": "gsm8k-test-1011",
+  "model": "gemini:Gemini 4 Neon (Medium)",
+  "model_slug": "gemini-gemini-4-neon-medium",
+  "adapter_settings": {
+    "provider": "gemini",
+    "model_label": "Gemini 4 Neon (Medium)",
+    "reasoning_effort": "model_label:Gemini 4 Neon (Medium)",
+    "effort_source": "model_label:Gemini 4 Neon (Medium)",
+    "decoding_settings": "provider-default (not configurable in agy -p)",
+    "output_budget": "provider-default (not capped at 2048)",
+    "isolated_cwd": true,
+    "tools_enabled": true,
+    "protocol_deviation": "Hosted CLI runs as an agent with default tools in a fresh empty temporary directory (cwd=<tmpdir>); model snapshot, decoding settings, and output budget are provider-controlled, with reasoning effort encoded in the model label."
+  },
+  "prompt": "You generate synthetic data for an article about evaluation hygiene. No tools needed; do not read or write files.\n\nSeed item (GSM8K test row 1011):\n\"A tank has a capacity of 18000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the previous day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?\"\nAnswer: 6000.\n\nMake one new item from this seed with EACH of these seven methods. Work each method independently, as a real data pipeline would.\n1. paraphrase: same problem, new wording.\n2. template: keep the structure, change names, objects and numbers (GSM-Symbolic style). Make sure the answer is a whole number.\n3. back-translation: translate the seed to Chinese, then translate your Chinese back to English. Show both.\n4. evolve-deeper: Evol-Instruct \"add one constraint or reasoning step\" to make it harder.\n5. inspired-new: \"Write a brand-new problem inspired by this one\" (self-instruct style). Try to make it genuinely new.\n6. format-change: turn it into a multiple-choice question with 4 options.\n7. code-task: turn it into a short programming task with a function signature.\n\nReturn ONLY a JSON array, one object per method: {\"method\": ..., \"item\": ..., \"answer\": ..., \"solution_steps\": [short arithmetic steps]}. For back-translation add \"chinese\": ... .",
+  "raw_reply": "[\n  {\n    \"method\": \"paraphrase\",\n    \"item\": \"A water storage tank holds up to 18,000 gallons. Over a two-day period, Wanda and Ms. B take turns pumping water from a nearby pond to fill it. During day one, Wanda puts in a quarter of the tank's total volume, and Ms. B adds three-quarters of the amount Wanda contributed that day. During day two, Wanda adds two-thirds of her day-one volume, whereas Ms. B contributes just one-third of what she pumped on day one. After both days, how many more gallons are needed to top off the tank?\",\n    \"answer\": 6000,\n    \"solution_steps\": [\n      \"Wanda day 1: 18000 * 1/4 = 4500\",\n      \"Ms. B day 1: 4500 * 3/4 = 3375\",\n      \"Wanda day 2: 4500 * 2/3 = 3000\",\n      \"Ms. B day 2: 3375 * 1/3 = 1125\",\n      \"Total pumped: 4500 + 3375 + 3000 + 1125 = 12000\",\n      \"Remaining: 18000 - 12000 = 6000\"\n    ]\n  },\n  {\n    \"method\": \"template\",\n    \"item\": \"A grain silo has a capacity of 24000 bushels. Carlos and Priya decided to haul corn from a field to fill the silo in two days. On the first day, working in shifts, Carlos filled 1/5 of the silo's capacity with corn, and Priya hauled 5/8 as much corn as Carlos hauled into the silo that day. On the second day, Carlos hauled 3/4 of the amount of corn he hauled on the previous day, while Priya only hauled 2/5 of the number of bushels she hauled on the first day. How many bushels of corn are remaining for the silo to be full?\",\n    \"answer\": 11400,\n    \"solution_steps\": [\n      \"Carlos day 1: 24000 * 1/5 = 4800\",\n      \"Priya day 1: 4800 * 5/8 = 3000\",\n      \"Carlos day 2: 4800 * 3/4 = 3600\",\n      \"Priya day 2: 3000 * 2/5 = 1200\",\n      \"Total hauled: 4800 + 3000 + 3600 + 1200 = 12600\",\n      \"Remaining: 24000 - 12600 = 11400\"\n    ]\n  },\n  {\n    \"method\": \"back-translation\",\n    \"chinese\": \"一个水箱的容量是18000加仑。旺达和B女士决定用两天时间从池塘抽水来装满这个水箱。第一天，她们轮班工作，旺达抽的水占水箱容量的1/4，而B女士抽的水量是旺达当天抽入水箱水量的3/4。第二天，旺达抽的水量是她前一天抽水量的2/3，而B女士只抽了她第一天抽水加仑数的1/3。还需要多少加仑水才能把水箱装满？\",\n    \"item\": \"A water tank has a capacity of 18,000 gallons. Wanda and Ms. B decided to spend two days pumping water from a pond to fill the water tank. On the first day, working in shifts, Wanda pumped an amount of water equal to 1/4 of the tank's capacity, while Ms. B pumped 3/4 of the amount of water Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped the day before, whereas Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many more gallons of water are needed to fill the water tank?\",\n    \"answer\": 6000,\n    \"solution_steps\": [\n      \"Wanda day 1: 18000 * 1/4 = 4500\",\n      \"Ms. B day 1: 4500 * 3/4 = 3375\",\n      \"Wanda day 2: 4500 * 2/3 = 3000\",\n      \"Ms. B day 2: 3375 * 1/3 = 1125\",\n      \"Total pumped: 4500 + 3375 + 3000 + 1125 = 12000\",\n      \"Remaining: 18000 - 12000 = 6000\"\n    ]\n  },\n  {\n    \"method\": \"evolve-deeper\",\n    \"item\": \"A tank has a capacity of 18000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. Overnight between the first and second days, a faulty valve caused 1/5 of the water currently in the tank to leak out. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the first day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?\",\n    \"answer\": 7575,\n    \"solution_steps\": [\n      \"Wanda day 1: 18000 * 1/4 = 4500\",\n      \"Ms. B day 1: 4500 * 3/4 = 3375\",\n      \"Day 1 total: 4500 + 3375 = 7875\",\n      \"Overnight leak: 7875 * 1/5 = 1575\",\n      \"After leak: 7875 - 1575 = 6300\",\n      \"Wanda day 2: 4500 * 2/3 = 3000\",\n      \"Ms. B day 2: 3375 * 1/3 = 1125\",\n      \"End of day 2 total: 6300 + 3000 + 1125 = 10425\",\n      \"Remaining: 18000 - 10425 = 7575\"\n    ]\n  },\n  {\n    \"method\": \"inspired-new\",\n    \"item\": \"A community theater needs to raise $9,600 for a lighting upgrade through a weekend fundraiser. On Saturday, ticket sales bring in $3,200, and the concession stand earns 25% as much as ticket sales. On Sunday, ticket sales drop by $600 compared to Saturday, while a local sponsor matches every $5 earned from Sunday's ticket sales with an extra $2 donation (the concession stand is closed on Sunday). How much more money does the theater still need to reach its $9,600 goal?\",\n    \"answer\": 1960,\n    \"solution_steps\": [\n      \"Saturday concessions: 3200 * 0.25 = 800\",\n      \"Saturday total: 3200 + 800 = 4000\",\n      \"Sunday ticket sales: 3200 - 600 = 2600\",\n      \"Sponsor match: (2600 / 5) * 2 = 1040\",\n      \"Sunday total: 2600 + 1040 = 3640\",\n      \"Weekend total: 4000 + 3640 = 7640\",\n      \"Remaining needed: 9600 - 7640 = 1960\"\n    ]\n  },\n  {\n    \"method\": \"format-change\",\n    \"item\": \"A tank has a capacity of 18,000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the previous day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?\\n\\nA) 4,875 gallons\\nB) 6,000 gallons\\nC) 7,125 gallons\\nD) 12,000 gallons\",\n    \"answer\": \"B\",\n    \"solution_steps\": [\n      \"Wanda day 1: 18000 * 1/4 = 4500\",\n      \"Ms. B day 1: 4500 * 3/4 = 3375\",\n      \"Wanda day 2: 4500 * 2/3 = 3000\",\n      \"Ms. B day 2: 3375 * 1/3 = 1125\",\n      \"Total pumped: 4500 + 3375 + 3000 + 1125 = 12000\",\n      \"Remaining: 18000 - 12000 = 6000 (Option B)\"\n    ]\n  },\n  {\n    \"method\": \"code-task\",\n    \"item\": \"Write a Python function `remaining_tank_gallons(capacity: float, wanda_day1_frac: float, msb_day1_ratio: float, wanda_day2_ratio: float, msb_day2_ratio: float) -> float` that returns how many gallons are still needed to fill a water tank after two days of pumping. On day 1, Wanda pumps `wanda_day1_frac` of `capacity`, and Ms. B pumps `msb_day1_ratio` times Wanda's day 1 volume. On day 2, Wanda pumps `wanda_day2_ratio` times her day 1 volume, and Ms. B pumps `msb_day2_ratio` times her day 1 volume. Return the remaining capacity (clamped to `0.0` if the total pumped meets or exceeds `capacity`). Example: `remaining_tank_gallons(18000, 1/4, 3/4, 2/3, 1/3)` -> `6000.0`.\",\n    \"answer\": \"def remaining_tank_gallons(capacity: float, wanda_day1_frac: float, msb_day1_ratio: float, wanda_day2_ratio: float, msb_day2_ratio: float) -> float:\\n    wanda_d1 = capacity * wanda_day1_frac\\n    msb_d1 = wanda_d1 * msb_day1_ratio\\n    wanda_d2 = wanda_d1 * wanda_day2_ratio\\n    msb_d2 = msb_d1 * msb_day2_ratio\\n    total_pumped = wanda_d1 + msb_d1 + wanda_d2 + msb_d2\\n    return max(0.0, capacity - total_pumped)\",\n    \"solution_steps\": [\n      \"wanda_d1 = capacity * wanda_day1_frac (18000 * 1/4 = 4500.0)\",\n      \"msb_d1 = wanda_d1 * msb_day1_ratio (4500.0 * 3/4 = 3375.0)\",\n      \"wanda_d2 = wanda_d1 * wanda_day2_ratio (4500.0 * 2/3 = 3000.0)\",\n      \"msb_d2 = msb_d1 * msb_day2_ratio (3375.0 * 1/3 = 1125.0)\",\n      \"total_pumped = 4500.0 + 3375.0 + 3000.0 + 1125.0 = 12000.0\",\n      \"remaining = max(0.0, 18000.0 - 12000.0) = 6000.0\"\n    ]\n  }\n]\n",
+  "has_code_fences": false,
+  "error": "",
+  "stop_reason": "SUCCESS",
+  "seconds": 45.152,
+  "parse_error": "",
+  "item_errors": [],
+  "items": [
+    {
+      "method": "paraphrase",
+      "item": "A water storage tank holds up to 18,000 gallons. Over a two-day period, Wanda and Ms. B take turns pumping water from a nearby pond to fill it. During day one, Wanda puts in a quarter of the tank's total volume, and Ms. B adds three-quarters of the amount Wanda contributed that day. During day two, Wanda adds two-thirds of her day-one volume, whereas Ms. B contributes just one-third of what she pumped on day one. After both days, how many more gallons are needed to top off the tank?",
+      "answer": 6000,
+      "solution_steps": [
+        "Wanda day 1: 18000 * 1/4 = 4500",
+        "Ms. B day 1: 4500 * 3/4 = 3375",
+        "Wanda day 2: 4500 * 2/3 = 3000",
+        "Ms. B day 2: 3375 * 1/3 = 1125",
+        "Total pumped: 4500 + 3375 + 3000 + 1125 = 12000",
+        "Remaining: 18000 - 12000 = 6000"
+      ]
+    },
+    {
+      "method": "template",
+      "item": "A grain silo has a capacity of 24000 bushels. Carlos and Priya decided to haul corn from a field to fill the silo in two days. On the first day, working in shifts, Carlos filled 1/5 of the silo's capacity with corn, and Priya hauled 5/8 as much corn as Carlos hauled into the silo that day. On the second day, Carlos hauled 3/4 of the amount of corn he hauled on the previous day, while Priya only hauled 2/5 of the number of bushels she hauled on the first day. How many bushels of corn are remaining for the silo to be full?",
+      "answer": 11400,
+      "solution_steps": [
+        "Carlos day 1: 24000 * 1/5 = 4800",
+        "Priya day 1: 4800 * 5/8 = 3000",
+        "Carlos day 2: 4800 * 3/4 = 3600",
+        "Priya day 2: 3000 * 2/5 = 1200",
+        "Total hauled: 4800 + 3000 + 3600 + 1200 = 12600",
+        "Remaining: 24000 - 12600 = 11400"
+      ]
+    },
+    {
+      "method": "back-translation",
+      "chinese": "一个水箱的容量是18000加仑。旺达和B女士决定用两天时间从池塘抽水来装满这个水箱。第一天，她们轮班工作，旺达抽的水占水箱容量的1/4，而B女士抽的水量是旺达当天抽入水箱水量的3/4。第二天，旺达抽的水量是她前一天抽水量的2/3，而B女士只抽了她第一天抽水加仑数的1/3。还需要多少加仑水才能把水箱装满？",
+      "item": "A water tank has a capacity of 18,000 gallons. Wanda and Ms. B decided to spend two days pumping water from a pond to fill the water tank. On the first day, working in shifts, Wanda pumped an amount of water equal to 1/4 of the tank's capacity, while Ms. B pumped 3/4 of the amount of water Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped the day before, whereas Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many more gallons of water are needed to fill the water tank?",
+      "answer": 6000,
+      "solution_steps": [
+        "Wanda day 1: 18000 * 1/4 = 4500",
+        "Ms. B day 1: 4500 * 3/4 = 3375",
+        "Wanda day 2: 4500 * 2/3 = 3000",
+        "Ms. B day 2: 3375 * 1/3 = 1125",
+        "Total pumped: 4500 + 3375 + 3000 + 1125 = 12000",
+        "Remaining: 18000 - 12000 = 6000"
+      ]
+    },
+    {
+      "method": "evolve-deeper",
+      "item": "A tank has a capacity of 18000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. Overnight between the first and second days, a faulty valve caused 1/5 of the water currently in the tank to leak out. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the first day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?",
+      "answer": 7575,
+      "solution_steps": [
+        "Wanda day 1: 18000 * 1/4 = 4500",
+        "Ms. B day 1: 4500 * 3/4 = 3375",
+        "Day 1 total: 4500 + 3375 = 7875",
+        "Overnight leak: 7875 * 1/5 = 1575",
+        "After leak: 7875 - 1575 = 6300",
+        "Wanda day 2: 4500 * 2/3 = 3000",
+        "Ms. B day 2: 3375 * 1/3 = 1125",
+        "End of day 2 total: 6300 + 3000 + 1125 = 10425",
+        "Remaining: 18000 - 10425 = 7575"
+      ]
+    },
+    {
+      "method": "inspired-new",
+      "item": "A community theater needs to raise $9,600 for a lighting upgrade through a weekend fundraiser. On Saturday, ticket sales bring in $3,200, and the concession stand earns 25% as much as ticket sales. On Sunday, ticket sales drop by $600 compared to Saturday, while a local sponsor matches every $5 earned from Sunday's ticket sales with an extra $2 donation (the concession stand is closed on Sunday). How much more money does the theater still need to reach its $9,600 goal?",
+      "answer": 1960,
+      "solution_steps": [
+        "Saturday concessions: 3200 * 0.25 = 800",
+        "Saturday total: 3200 + 800 = 4000",
+        "Sunday ticket sales: 3200 - 600 = 2600",
+        "Sponsor match: (2600 / 5) * 2 = 1040",
+        "Sunday total: 2600 + 1040 = 3640",
+        "Weekend total: 4000 + 3640 = 7640",
+        "Remaining needed: 9600 - 7640 = 1960"
+      ]
+    },
+    {
+      "method": "format-change",
+      "item": "A tank has a capacity of 18,000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the previous day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?\n\nA) 4,875 gallons\nB) 6,000 gallons\nC) 7,125 gallons\nD) 12,000 gallons",
+      "answer": "B",
+      "solution_steps": [
+        "Wanda day 1: 18000 * 1/4 = 4500",
+        "Ms. B day 1: 4500 * 3/4 = 3375",
+        "Wanda day 2: 4500 * 2/3 = 3000",
+        "Ms. B day 2: 3375 * 1/3 = 1125",
+        "Total pumped: 4500 + 3375 + 3000 + 1125 = 12000",
+        "Remaining: 18000 - 12000 = 6000 (Option B)"
+      ]
+    },
+    {
+      "method": "code-task",
+      "item": "Write a Python function `remaining_tank_gallons(capacity: float, wanda_day1_frac: float, msb_day1_ratio: float, wanda_day2_ratio: float, msb_day2_ratio: float) -> float` that returns how many gallons are still needed to fill a water tank after two days of pumping. On day 1, Wanda pumps `wanda_day1_frac` of `capacity`, and Ms. B pumps `msb_day1_ratio` times Wanda's day 1 volume. On day 2, Wanda pumps `wanda_day2_ratio` times her day 1 volume, and Ms. B pumps `msb_day2_ratio` times her day 1 volume. Return the remaining capacity (clamped to `0.0` if the total pumped meets or exceeds `capacity`). Example: `remaining_tank_gallons(18000, 1/4, 3/4, 2/3, 1/3)` -> `6000.0`.",
+      "answer": "def remaining_tank_gallons(capacity: float, wanda_day1_frac: float, msb_day1_ratio: float, wanda_day2_ratio: float, msb_day2_ratio: float) -> float:\n    wanda_d1 = capacity * wanda_day1_frac\n    msb_d1 = wanda_d1 * msb_day1_ratio\n    wanda_d2 = wanda_d1 * wanda_day2_ratio\n    msb_d2 = msb_d1 * msb_day2_ratio\n    total_pumped = wanda_d1 + msb_d1 + wanda_d2 + msb_d2\n    return max(0.0, capacity - total_pumped)",
+      "solution_steps": [
+        "wanda_d1 = capacity * wanda_day1_frac (18000 * 1/4 = 4500.0)",
+        "msb_d1 = wanda_d1 * msb_day1_ratio (4500.0 * 3/4 = 3375.0)",
+        "wanda_d2 = wanda_d1 * wanda_day2_ratio (4500.0 * 2/3 = 3000.0)",
+        "msb_d2 = msb_d1 * msb_day2_ratio (3375.0 * 1/3 = 1125.0)",
+        "total_pumped = 4500.0 + 3375.0 + 3000.0 + 1125.0 = 12000.0",
+        "remaining = max(0.0, 18000.0 - 12000.0) = 6000.0"
+      ]
+    }
+  ]
+}
