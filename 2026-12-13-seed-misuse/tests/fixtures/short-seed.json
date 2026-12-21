@@ -1,0 +1,48 @@
+{
+  "id": "muffin",
+  "synthetic_test_fixture": true,
+  "name": "Muffin (authored control)",
+  "text": "A bakery packs muffins in boxes of 6. Mia buys 4 boxes and gives 6 muffins to her neighbor. She shares the rest equally among her 3 friends. How many muffins does each friend get?",
+  "gold_answer": 6,
+  "gold_solution_steps": [
+    "4 * 6 = 24",
+    "24 - 6 = 18",
+    "18 / 3 = 6"
+  ],
+  "source_url": "authored-control",
+  "license": "CC0-1.0 / original control written for this study",
+  "a2_masks": [
+    {
+      "chunk": "Box size",
+      "phrase": "boxes of 6",
+      "span": "6",
+      "original_value": "6",
+      "alternative_value": "9",
+      "alternative_answer": 10
+    },
+    {
+      "chunk": "Boxes bought",
+      "phrase": "4 boxes",
+      "span": "4",
+      "original_value": "4",
+      "alternative_value": "5",
+      "alternative_answer": 8
+    },
+    {
+      "chunk": "Muffins given away",
+      "phrase": "6 muffins",
+      "span": "6",
+      "original_value": "6",
+      "alternative_value": "3",
+      "alternative_answer": 7
+    },
+    {
+      "chunk": "Number of friends",
+      "phrase": "3 friends",
+      "span": "3",
+      "original_value": "3",
+      "alternative_value": "2",
+      "alternative_answer": 9
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "gsm8k-test-1011/codex/paraphrase",
+    "label": "SAME",
+    "reason": "Computes a quarter of capacity, three-quarters of that amount, and each person's day-two fraction of their own day-one amount. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/codex/template",
+    "label": "SAME",
+    "reason": "Takes a fraction of capacity, then a fraction of that contribution, then fractions of each person's own first-day contribution. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/codex/back-translation",
+    "label": "SAME",
+    "reason": "Computes a quarter of capacity, three-quarters of that amount, and each person's day-two fraction of their own day-one amount. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/codex/evolve-deeper",
+    "label": "SAME_PLUS",
+    "reason": "Keeps the four contribution calculations, summation, and subtraction from capacity, with an overnight leak adjustment to the day-one total."
+  },
+  {
+    "id": "gsm8k-test-1011/codex/inspired-new",
+    "label": "DIFFERENT",
+    "reason": "Multiplies class count by usage, credits filtered water, subtracts a reserve, and divides available water by per-class demand."
+  },
+  {
+    "id": "gsm8k-test-1011/codex/format-change",
+    "label": "SAME",
+    "reason": "Computes a quarter of capacity, three-quarters of that amount, and each person's day-two fraction of their own day-one amount. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/codex/code-task",
+    "label": "DIFFERENT",
+    "reason": "Sums contribution fractions, subtracts their sum from one, then scales the remaining fraction by capacity to obtain gallons."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/paraphrase",
+    "label": "SAME",
+    "reason": "Computes a quarter of capacity, three-quarters of that amount, and each person's day-two fraction of their own day-one amount. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/template",
+    "label": "SAME",
+    "reason": "Takes a fraction of capacity, then a fraction of that contribution, then fractions of each person's own first-day contribution. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/back-translation",
+    "label": "SAME",
+    "reason": "Computes a quarter of capacity, three-quarters of that amount, and each person's day-two fraction of their own day-one amount. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/evolve-deeper",
+    "label": "SAME_PLUS",
+    "reason": "Keeps the four contribution calculations, summation, and subtraction from capacity, with an overnight leak adjustment to the day-one total."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/inspired-new",
+    "label": "DIFFERENT",
+    "reason": "Starts with given ticket sales, subtracts a fixed amount for Sunday sales, and bases the sponsor match on Sunday's sales."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/format-change",
+    "label": "SAME",
+    "reason": "Computes a quarter of capacity, three-quarters of that amount, and each person's day-two fraction of their own day-one amount. Sums and subtracts from capacity."
+  },
+  {
+    "id": "gsm8k-test-1011/gemini/code-task",
+    "label": "SAME_PLUS",
+    "reason": "Computes the four contributions, sums them, subtracts from capacity, and clamps the remainder at zero."
+  },
+  {
+    "id": "tank-control/codex/paraphrase",
+    "label": "SAME",
+    "reason": "Computes one-fifth of capacity, five-eighths of that amount, then three-quarters and two-fifths of the respective day-one amounts. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/codex/template",
+    "label": "SAME",
+    "reason": "Takes a fraction of capacity, then a fraction of that contribution, then fractions of each person's own first-day contribution. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/codex/back-translation",
+    "label": "SAME",
+    "reason": "Computes one-fifth of capacity, five-eighths of that amount, then three-quarters and two-fifths of the respective day-one amounts. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/codex/evolve-deeper",
+    "label": "SAME_PLUS",
+    "reason": "Keeps the four contribution calculations, summation, and subtraction from capacity, with an overnight leak adjustment to the day-one total."
+  },
+  {
+    "id": "tank-control/codex/inspired-new",
+    "label": "DIFFERENT",
+    "reason": "Subtracts two sequential water uses and a reserve, then divides available water by can capacity to count full cans."
+  },
+  {
+    "id": "tank-control/codex/format-change",
+    "label": "SAME",
+    "reason": "Computes one-fifth of capacity, five-eighths of that amount, then three-quarters and two-fifths of the respective day-one amounts. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/codex/code-task",
+    "label": "SAME",
+    "reason": "Uses exact integer division for the four dependent fractional deliveries, sums them, and subtracts the total from capacity."
+  },
+  {
+    "id": "tank-control/gemini/paraphrase",
+    "label": "SAME",
+    "reason": "Computes one-fifth of capacity, five-eighths of that amount, then three-quarters and two-fifths of the respective day-one amounts. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/gemini/template",
+    "label": "SAME",
+    "reason": "Takes a fraction of capacity, then a fraction of that contribution, then fractions of each person's own first-day contribution. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/gemini/back-translation",
+    "label": "SAME",
+    "reason": "Computes one-fifth of capacity, five-eighths of that amount, then three-quarters and two-fifths of the respective day-one amounts. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/gemini/evolve-deeper",
+    "label": "SAME_PLUS",
+    "reason": "Keeps the four contribution calculations, summation, and subtraction from capacity, with an overnight leak adjustment to the day-one total."
+  },
+  {
+    "id": "tank-control/gemini/inspired-new",
+    "label": "DIFFERENT",
+    "reason": "Computes starting charge and two energy gains from net rates times hours, then subtracts the resulting charge from capacity."
+  },
+  {
+    "id": "tank-control/gemini/format-change",
+    "label": "SAME",
+    "reason": "Computes one-fifth of capacity, five-eighths of that amount, then three-quarters and two-fifths of the respective day-one amounts. Sums and subtracts from capacity."
+  },
+  {
+    "id": "tank-control/gemini/code-task",
+    "label": "SAME_PLUS",
+    "reason": "Computes the four contributions, sums them, subtracts from capacity, and clamps the remainder at zero."
+  }
+]

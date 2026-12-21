@@ -1,0 +1,153 @@
+{
+ "codex-gpt-6.2-sol": [
+  {
+   "method": "paraphrase",
+   "item": "Mia picks up four boxes of muffins from a bakery. Each box holds six muffins. She drops off six muffins at her neighbor’s house and divides the rest evenly among three friends. How many muffins does each friend receive?",
+   "answer": 6,
+   "solution_steps": [
+    "4 × 6 = 24",
+    "24 − 6 = 18",
+    "18 ÷ 3 = 6"
+   ]
+  },
+  {
+   "method": "template",
+   "item": "A stationery shop sells pencils in packs of 8. Leo buys 5 packs and gives 12 pencils to his cousin. He divides the remaining pencils equally among 4 classmates. How many pencils does each classmate get?",
+   "answer": 7,
+   "solution_steps": [
+    "5 × 8 = 40",
+    "40 − 12 = 28",
+    "28 ÷ 4 = 7"
+   ]
+  },
+  {
+   "method": "back-translation",
+   "chinese": "一家面包店把玛芬蛋糕装进盒子，每盒装6个。米娅买了4盒，送给邻居6个。她把剩下的玛芬蛋糕平均分给3位朋友。每位朋友能分到几个玛芬蛋糕？",
+   "item": "A bakery puts six muffins in each box. Mia buys four boxes and gives six muffins to her neighbor. She divides the remaining muffins evenly among three friends. How many muffins does each friend receive?",
+   "answer": 6,
+   "solution_steps": [
+    "4 × 6 = 24",
+    "24 − 6 = 18",
+    "18 ÷ 3 = 6"
+   ]
+  },
+  {
+   "method": "evolve-deeper",
+   "item": "A bakery packs muffins in boxes of 6. Mia buys 4 boxes and gives 6 muffins to her neighbor. She then saves one-third of the remaining muffins for breakfast and shares the rest equally among 3 friends. How many muffins does each friend get?",
+   "answer": 4,
+   "solution_steps": [
+    "4 × 6 = 24",
+    "24 − 6 = 18",
+    "18 ÷ 3 = 6 saved for breakfast",
+    "18 − 6 = 12",
+    "12 ÷ 3 = 4"
+   ]
+  },
+  {
+   "method": "inspired-new",
+   "item": "A community art class has 23 students, and each student needs 2 sheets of watercolor paper. The teacher has 9 sheets left from the last class. New paper comes in packs of 8 sheets. What is the fewest packs the teacher needs to buy?",
+   "answer": 5,
+   "solution_steps": [
+    "23 × 2 = 46 sheets needed",
+    "46 − 9 = 37 more sheets needed",
+    "4 × 8 = 32 and 5 × 8 = 40, so 5 packs are needed"
+   ]
+  },
+  {
+   "method": "format-change",
+   "item": "A bakery packs muffins in boxes of 6. Mia buys 4 boxes and gives 6 muffins to her neighbor. She shares the rest equally among her 3 friends. How many muffins does each friend get?\nA. 4\nB. 5\nC. 6\nD. 8",
+   "answer": "C. 6",
+   "solution_steps": [
+    "4 × 6 = 24",
+    "24 − 6 = 18",
+    "18 ÷ 3 = 6"
+   ]
+  },
+  {
+   "method": "code-task",
+   "item": "Implement `def muffins_per_friend(boxes: int, muffins_per_box: int, given_away: int, friends: int) -> int:`. Return how many muffins each friend gets after `given_away` muffins are removed and the rest are shared equally. Assume all inputs are nonnegative integers, `friends` is positive, and the remaining muffins divide evenly among the friends. `given_away` never exceeds the total. For example, `muffins_per_friend(4, 6, 6, 3)` returns `6`.",
+   "answer": "return (boxes * muffins_per_box - given_away) // friends",
+   "solution_steps": [
+    "Multiply boxes by muffins_per_box.",
+    "Subtract given_away.",
+    "Divide by friends using integer division."
+   ]
+  }
+ ],
+ "gemini-4-neon-medium": [
+  {
+   "method": "paraphrase",
+   "item": "Muffins at a bakery are sold in packs of 6. After purchasing 4 packs, Mia hands 6 muffins over to the person next door and divides the remaining muffins evenly between 3 friends. How many muffins will each friend receive?",
+   "answer": 6,
+   "solution_steps": [
+    "4 * 6 = 24",
+    "24 - 6 = 18",
+    "18 / 3 = 6"
+   ]
+  },
+  {
+   "method": "template",
+   "item": "A stationery shop packs markers in boxes of 8. Carlos buys 5 boxes and gives 12 markers to his sister. He shares the rest equally among his 4 classmates. How many markers does each classmate get?",
+   "answer": 7,
+   "solution_steps": [
+    "5 * 8 = 40",
+    "40 - 12 = 28",
+    "28 / 4 = 7"
+   ]
+  },
+  {
+   "method": "back-translation",
+   "chinese": "一家面包店每盒装6个松饼。米娅买了4盒，给了邻居6个松饼。她把剩下的平分给她的3个朋友。每个朋友分到多少个松饼？",
+   "item": "A bakery puts 6 muffins in each box. Mia bought 4 boxes and gave 6 muffins to her neighbor. She divided the rest evenly among her 3 friends. How many muffins did each friend get?",
+   "answer": 6,
+   "solution_steps": [
+    "4 * 6 = 24",
+    "24 - 6 = 18",
+    "18 / 3 = 6"
+   ]
+  },
+  {
+   "method": "evolve-deeper",
+   "item": "A bakery packs muffins in boxes of 6 and gives 3 free bonus muffins for every 2 boxes purchased. Mia buys 4 boxes and gives 6 muffins to her neighbor. She shares the rest equally among her 3 friends. How many muffins does each friend get?",
+   "answer": 8,
+   "solution_steps": [
+    "4 * 6 = 24",
+    "(4 / 2) * 3 = 6",
+    "24 + 6 = 30",
+    "30 - 6 = 24",
+    "24 / 3 = 8"
+   ]
+  },
+  {
+   "method": "inspired-new",
+   "item": "A school library receives 4 crates of books, with 15 books in each crate. One-fifth of the books are damaged and set aside for repair. The librarian places the remaining books onto shelves that hold 9 books each. How many full shelves can the librarian fill?",
+   "answer": 5,
+   "solution_steps": [
+    "4 * 15 = 60",
+    "60 / 5 = 12",
+    "60 - 12 = 48",
+    "48 // 9 = 5"
+   ]
+  },
+  {
+   "method": "format-change",
+   "item": "A bakery packs muffins in boxes of 6. Mia buys 4 boxes and gives 6 muffins to her neighbor. She shares the rest equally among her 3 friends. How many muffins does each friend get?\nA) 4\nB) 6\nC) 8\nD) 18",
+   "answer": "B) 6",
+   "solution_steps": [
+    "4 * 6 = 24",
+    "24 - 6 = 18",
+    "18 / 3 = 6 (Option B)"
+   ]
+  },
+  {
+   "method": "code-task",
+   "item": "Write a Python function `muffins_per_friend(boxes: int, per_box: int, given_away: int, friends: int) -> int` that returns how many whole muffins each friend receives when someone buys `boxes` boxes containing `per_box` muffins each, gives `given_away` muffins to a neighbor, and splits the remaining muffins equally among `friends` friends using integer division. For example, `muffins_per_friend(4, 6, 6, 3)` should return `6`.",
+   "answer": "def muffins_per_friend(boxes: int, per_box: int, given_away: int, friends: int) -> int:\n    return (boxes * per_box - given_away) // friends",
+   "solution_steps": [
+    "total = boxes * per_box",
+    "remaining = total - given_away",
+    "per_friend = remaining // friends"
+   ]
+  }
+ ]
+}

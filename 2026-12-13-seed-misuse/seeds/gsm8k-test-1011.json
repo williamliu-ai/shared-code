@@ -1,0 +1,66 @@
+{
+  "id": "gsm8k-test-1011",
+  "name": "GSM8K test row 1011",
+  "text": "A tank has a capacity of 18000 gallons. Wanda and Ms. B decided to pump water from a pond to fill the tank in two days. On the first day, working in shifts, Wanda filled 1/4 of the tank's capacity with water, and Ms. B pumped 3/4 as much water as Wanda pumped into the tank that day. On the second day, Wanda pumped 2/3 of the amount of water she pumped on the previous day, while Ms. B only pumped 1/3 of the number of gallons she pumped on the first day. How many gallons of water are remaining for the tank to be full?",
+  "gold_answer": 6000,
+  "gold_solution_steps": [
+    "On the first day, Wanda pumped 1/4*18000 gallons = <<1/4*18000=4500>>4500 gallons of water.",
+    "On the same day, Ms. B pumped 3/4*4500 gallons = <<3/4*4500=3375>>3375 gallons of water into the tank.",
+    "They pumped a total of 3375 gallons+ 4500 gallons = <<3375+4500=7875>>7875 gallons together on the first day",
+    "On the second day, Wanda pumped 2/3 * 4500 gallons = <<2/3*4500=3000>>3000 gallons",
+    "Ms. B also pumped 3375 gallons * 1/3 = <<3375*1/3=1125>>1125 gallons",
+    "Together, on the second day, they pumped 3000 gallons + 1125 gallons = <<3000+1125=4125>>4125 gallons",
+    "In the two days, they pumped a total of 4125 gallons + 7875 gallons = <<4125+7875=12000>>12000 gallons",
+    "The amount of gallons remaining for the tank to be full is 18000 gallons - 12000 gallons = <<18000-12000=6000>>6000 gallons"
+  ],
+  "gold_solution_raw": "On the first day, Wanda pumped 1/4*18000 gallons = <<1/4*18000=4500>>4500 gallons of water.\nOn the same day, Ms. B pumped 3/4*4500 gallons = <<3/4*4500=3375>>3375 gallons of water into the tank.\nThey pumped a total of 3375 gallons+ 4500 gallons = <<3375+4500=7875>>7875 gallons together on the first day\nOn the second day, Wanda pumped 2/3 * 4500 gallons = <<2/3*4500=3000>>3000 gallons\nMs. B also pumped 3375 gallons * 1/3 = <<3375*1/3=1125>>1125 gallons\nTogether, on the second day, they pumped 3000 gallons + 1125 gallons = <<3000+1125=4125>>4125 gallons\nIn the two days, they pumped a total of 4125 gallons + 7875 gallons = <<4125+7875=12000>>12000 gallons\nThe amount of gallons remaining for the tank to be full is 18000 gallons - 12000 gallons = <<18000-12000=6000>>6000 gallons\n#### 6000",
+  "source_url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl#L1012",
+  "dataset_url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+  "license": "MIT (copyright (c) 2021 OpenAI)",
+  "license_url": "https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE",
+  "pinned_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "row": 1011,
+  "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "a2_masks": [
+    {
+      "chunk": "Tank capacity",
+      "phrase": "capacity of 18000 gallons",
+      "span": "18000",
+      "original_value": "18000",
+      "alternative_value": "12000",
+      "alternative_answer": 4000
+    },
+    {
+      "chunk": "Wanda, day 1",
+      "phrase": "filled 1/4 of the tank's capacity",
+      "span": "1/4",
+      "original_value": "1/4",
+      "alternative_value": "1/5",
+      "alternative_answer": 8400
+    },
+    {
+      "chunk": "Ms. B, day 1",
+      "phrase": "pumped 3/4 as much water as Wanda",
+      "span": "3/4",
+      "original_value": "3/4",
+      "alternative_value": "1/2",
+      "alternative_answer": 7500
+    },
+    {
+      "chunk": "Wanda, day 2",
+      "phrase": "pumped 2/3 of the amount",
+      "span": "2/3",
+      "original_value": "2/3",
+      "alternative_value": "1/3",
+      "alternative_answer": 7500
+    },
+    {
+      "chunk": "Ms. B, day 2",
+      "phrase": "pumped 1/3 of the number of gallons",
+      "span": "1/3",
+      "original_value": "1/3",
+      "alternative_value": "2/3",
+      "alternative_answer": 4875
+    }
+  ]
+}

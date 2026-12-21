@@ -1,0 +1,60 @@
+{
+  "id": "tank-control",
+  "name": "Cistern (matched authored control)",
+  "text": "A community cistern holds a maximum of 24000 liters. Elena and Mr. Patel agreed to haul rainwater from a spring to fill the cistern over two days. On the first day, working in alternating shifts, Elena poured 1/5 of the cistern's capacity into it, and Mr. Patel carried 5/8 as much water as Elena added to the cistern that morning. On the second day, Elena delivered 3/4 of the volume of water she had brought on the previous day, while Mr. Patel only hauled 2/5 of the number of liters he brought on the first day. How many liters of space remain before the cistern is full?",
+  "gold_answer": 11400,
+  "gold_solution_steps": [
+    "On the first day, Elena poured 1/5 * 24000 liters = 4800 liters of water.",
+    "On the same day, Mr. Patel carried 5/8 * 4800 liters = 3000 liters of water into the cistern.",
+    "They hauled a total of 3000 liters + 4800 liters = 7800 liters together on the first day.",
+    "On the second day, Elena delivered 3/4 * 4800 liters = 3600 liters.",
+    "Mr. Patel also hauled 3000 liters * 2/5 = 1200 liters.",
+    "Together, on the second day, they hauled 3600 liters + 1200 liters = 4800 liters.",
+    "In the two days, they hauled a total of 4800 liters + 7800 liters = 12600 liters.",
+    "The remaining space before the cistern is full is 24000 liters - 12600 liters = 11400 liters."
+  ],
+  "source_url": "authored for this study",
+  "license": "CC0-1.0 / authored for this study",
+  "a2_masks": [
+    {
+      "chunk": "Cistern capacity",
+      "phrase": "maximum of 24000 liters",
+      "span": "24000",
+      "original_value": "24000",
+      "alternative_value": "16000",
+      "alternative_answer": 7600
+    },
+    {
+      "chunk": "Elena, day 1",
+      "phrase": "poured 1/5 of the cistern's capacity",
+      "span": "1/5",
+      "original_value": "1/5",
+      "alternative_value": "1/6",
+      "alternative_answer": 13500
+    },
+    {
+      "chunk": "Mr. Patel, day 1",
+      "phrase": "carried 5/8 as much water as Elena",
+      "span": "5/8",
+      "original_value": "5/8",
+      "alternative_value": "1/2",
+      "alternative_answer": 12240
+    },
+    {
+      "chunk": "Elena, day 2",
+      "phrase": "delivered 3/4 of the volume",
+      "span": "3/4",
+      "original_value": "3/4",
+      "alternative_value": "1/2",
+      "alternative_answer": 12600
+    },
+    {
+      "chunk": "Mr. Patel, day 2",
+      "phrase": "hauled 2/5 of the number of liters",
+      "span": "2/5",
+      "original_value": "2/5",
+      "alternative_value": "3/5",
+      "alternative_answer": 10800
+    }
+  ]
+}
